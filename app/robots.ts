@@ -45,8 +45,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Next 내부 빌드 산출물. 색인돼도 쓸모없고 크롤 예산만 먹는다.
-        disallow: ['/_next/'],
+        // /_next/의 JS·CSS도 허용해야 검색엔진이 계산기와 화면을 렌더링할 수 있다.
       },
       { userAgent: AI_CRAWLERS, disallow: '/' },
       { userAgent: SEO_TOOLS, disallow: '/' },
