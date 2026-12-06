@@ -38,6 +38,7 @@ export default function SalaryPage() {
 
   return (
     <CalcPage
+      wide
       category="급여·세금"
       href="/calc/salary"
       tone="c1"

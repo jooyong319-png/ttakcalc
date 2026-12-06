@@ -1,10 +1,11 @@
 'use client';
 import { useState, useMemo, useRef, useId, useEffect } from 'react';
-import { SEARCH_ITEMS, NUMERIC_ROUTES, type SearchItem, type NumericRoute } from '@/lib/search';
+import { SEARCH_ITEMS, type SearchItem } from '@/lib/search';
 import s from './CalcSearch.module.css';
+import { searchNumeric, type NumericHit } from '@/lib/numericSearch';
 
 const MAX = 8;
-const fmt = (n: number) => n.toLocaleString('ko-KR');
+const fmt = (n: number) => n.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
 
 /* ── 초성 검색 ────────────────────────────────────────────────────
    "ㅇㅂ"으로 연봉이 안 나오면 한국어 검색바로서 어색하다. 한글 음절은
@@ -27,7 +28,7 @@ const isChoQuery = (q: string) =>
 
 type Hit =
   | { kind: 'calc'; item: SearchItem; score: number }
-  | { kind: 'num'; route: NumericRoute; value: number };
+  | NumericHit;
 
 function searchCalcs(q: string): Hit[] {
   const query = q.trim().toLowerCase();
@@ -47,27 +48,6 @@ function searchCalcs(q: string): Hit[] {
     if (score) out.push({ kind: 'calc', item, score });
   }
   return out.sort((a, b) => (b as { score: number }).score - (a as { score: number }).score);
-}
-
-/** "5000", "연봉 5000" 처럼 숫자가 들어오면 만들 수 있는 페이지를 제안한다 */
-function searchNumeric(q: string): Hit[] {
-  const digits = q.replace(/[,\s]/g, '').match(/\d+/);
-  if (!digits) return [];
-  const n = Number(digits[0]);
-  if (!Number.isFinite(n) || n <= 0) return [];
-
-  const text = q.replace(/[\d,]/g, '').trim().toLowerCase();
-  const out: Hit[] = [];
-  for (const r of NUMERIC_ROUTES) {
-    if (n < r.min || n > r.max) continue;
-    // 구간에 딱 맞지 않으면 가장 가까운 유효값으로 붙인다(예: 5,050 → 5,000)
-    const snapped = r.min + Math.round((n - r.min) / r.step) * r.step;
-    if (snapped < r.min || snapped > r.max) continue;
-    // 숫자와 함께 말이 들어왔으면 그 말이 맞는 라우트만 남긴다("연봉 5000" → 연봉만)
-    if (text && !`${r.label}${r.unit}`.toLowerCase().includes(text)) continue;
-    out.push({ kind: 'num', route: r, value: snapped });
-  }
-  return out;
 }
 
 export function CalcSearch() {
@@ -94,7 +74,7 @@ export function CalcSearch() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
 
-  const hrefOf = (h: Hit) => (h.kind === 'calc' ? h.item.href : `${h.route.base}/${h.value}`);
+  const hrefOf = (h: Hit) => (h.kind === 'calc' ? h.item.href : h.href);
   const show = open && hits.length > 0;
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -161,7 +141,7 @@ export function CalcSearch() {
                         <span className={s.hitName}>
                           {h.route.label} {fmt(h.value)}{h.route.unit}
                         </span>
-                        <span className={s.hitDesc}>바로 계산된 페이지로</span>
+                        <span className={s.hitDesc}>{h.href.startsWith('/calc/salary?') ? '입력한 금액 그대로 계산' : h.approximate ? '가까운 금액의 참고 결과 · 입력값과 다름' : '바로 계산된 페이지로'}</span>
                       </span>
                       <span className={s.hitTag}>숫자</span>
                     </>

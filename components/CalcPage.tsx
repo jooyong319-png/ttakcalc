@@ -8,9 +8,10 @@ import styles from './CalcPage.module.css';
 /** 계산기 페이지 공통 껍데기 — 제목·계산·문답·적용기준 순으로 놓는다.
  *  category는 홈의 컬러 블록과 같은 갈래라서, 어디서 들어왔든 위치를 잃지 않게 한다. */
 export function CalcPage({
-  category, tone, title, lead, children, faqs, basisItems, verifiedAt, year, href,
+  category, tone, title, lead, children, faqs, basisItems, verifiedAt, year, href, wide = false,
 }: {
   category: string;
+  wide?: boolean;
   /** 이 계산기의 경로(예: /calc/salary). 서버 컴포넌트는 자기 URL을 알 수 없어서 받는다.
    *  안 넘기면 관련 글이 표시되지 않을 뿐 화면은 멀쩡하다 — 안전한 쪽으로 실패한다. */
   href?: string;
@@ -51,7 +52,7 @@ export function CalcPage({
           dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       ))}
 
-      <div className={`container-narrow ${styles[tone]}`} style={{ paddingTop: '1.8rem' }}>
+      <div className={`container-narrow ${styles[tone]} ${wide ? styles.wide : ''}`} style={{ paddingTop: '1.8rem' }}>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
             <a href={catHref} className={styles.category}>{category}</a>

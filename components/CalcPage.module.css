@@ -115,3 +115,6 @@
   text-underline-offset: 0.16em;
 }
 .relatedDesc { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+
+.wide { max-width: 1160px; }
+.wide > .section { max-width: 760px; }

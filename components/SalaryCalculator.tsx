@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { calcSalary } from '@/lib/calc/salary';
 import { Breakdown, InputCard, Field, calcStyles as s, type Row } from './Breakdown';
 import { AmountInput } from './AmountInput';
@@ -18,6 +18,17 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
   const [children, setChildren] = useState(0);
   const [nonTaxable, setNonTaxable] = useState(200_000);
   const [copied, setCopied] = useState(false);
+  const conditionsRef = useRef<HTMLDetailsElement>(null);
+  const conditionsTouched = useRef(false);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const sync = () => {
+      if (!conditionsTouched.current && conditionsRef.current) conditionsRef.current.open = desktop.matches;
+    };
+    sync();
+    desktop.addEventListener('change', sync);
+    return () => desktop.removeEventListener('change', sync);
+  }, []);
 
   // URL 파라미터로 들어오면 그 값으로 시작 — 공유 링크가 실제로 재현되게.
   useEffect(() => {
@@ -67,7 +78,7 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
   ];
 
   return (
-    <>
+    <div className={s.calculatorLayout}>
       <InputCard>
         <Field label="연봉 (세전)">
           <AmountInput value={annual} onChange={setAnnual} unit="원" step={1_000_000} />
@@ -82,6 +93,8 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
           </div>
         </Field>
 
+        <details ref={conditionsRef} className={s.conditions}>
+          <summary onClick={() => { conditionsTouched.current = true; }}>계산 조건 조정<span>{year}년 · 부양가족 {dependents}명 · 자녀 {children}명 · 비과세 {fmt(nonTaxable)}원/월</span></summary>
         <div className={s.grid}>
           <Field label="적용 연도">
             <select className={s.select} value={year} onChange={e => setYear(e.target.value)}>
@@ -104,6 +117,7 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
               className={s.input} />
           </Field>
         </div>
+        </details>
       </InputCard>
 
       <Breakdown
@@ -121,6 +135,6 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
           </>
         }
       />
-    </>
+    </div>
   );
 }
