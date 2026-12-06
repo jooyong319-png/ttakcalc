@@ -25,9 +25,9 @@ export function generateMetadata({ params }: { params: { man: string } }): Metad
   const r = resultFor(man, DEFAULT_YEAR);
   const label = manLabel(man);
   return {
-    title: `연봉 ${label} 실수령액 — 월 ${won(r.monthlyNet)}원`,
+    title: `연봉 ${label} 예상 실수령액 — 월 약 ${won(r.monthlyNet)}원`,
     description:
-      `${DEFAULT_YEAR}년 기준 연봉 ${label}의 월 실수령액은 ${won(r.monthlyNet)}원입니다. ` +
+      `${DEFAULT_YEAR}년 기준 연봉 ${label}의 예상 월 실수령액은 약 ${won(r.monthlyNet)}원입니다. ` +
       `4대보험과 세금으로 매달 ${won(r.totalDeduction)}원이 빠지며, 항목별 공제 내역을 근거와 함께 보여드립니다.`,
     alternates: { canonical: `https://ttakcalc.com/salary/${man}` },
   };
@@ -65,7 +65,7 @@ export default function SalaryAmountPage({ params }: { params: { man: string } }
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            `${rates.label} 기준 월 ${won(r.monthlyNet)}원입니다. 세전 월급 ${won(r.monthlyGross)}원에서 ` +
+            `${rates.label} 기준 예상 월 실수령액은 약 ${won(r.monthlyNet)}원입니다. 세전 월급 ${won(r.monthlyGross)}원에서 ` +
             `4대보험과 세금 ${won(r.totalDeduction)}원이 공제된 금액이며, 월 비과세액은 식대 한도 ` +
             `${won(nonTaxable)}원, 부양가족은 본인 1인으로 계산했습니다.`,
         },
@@ -96,14 +96,14 @@ export default function SalaryAmountPage({ params }: { params: { man: string } }
         title={`연봉 ${label} 실수령액`}
         lead={
           <>
-            월 실수령액은 <strong>{won(r.monthlyNet)}원</strong>입니다.
+            예상 월 실수령액은 <strong>약 {won(r.monthlyNet)}원</strong>입니다.
             세전 월급 {won(r.monthlyGross)}원에서 4대보험과 세금 {won(r.totalDeduction)}원
             (공제율 {rate1}%)이 빠진 금액입니다.
           </>
         }
       >
         <Breakdown
-          headlineLabel="월 실수령액"
+          headlineLabel="예상 월 실수령액"
           headlineValue={r.monthlyNet}
           headlineSub={`연 ${won(r.annualNet)}원 · 공제율 ${rate1}%`}
           rows={rows}
@@ -114,6 +114,11 @@ export default function SalaryAmountPage({ params }: { params: { man: string } }
             </>
           }
         />
+
+        <AnswerNote>
+          위 금액은 아래 계산 조건에 따른 추정치입니다. 실제 급여명세서의 원천징수액과
+          개인별 공제에 따라 달라질 수 있습니다. <a href="/calc/salary">계산 방식과 근거 확인</a>
+        </AnswerNote>
 
         {/* 이 연봉에서만 성립하는 사실. 값만 바뀌는 페이지가 되지 않으려면 이게 있어야 한다. */}
         {insights.length > 0 && (
