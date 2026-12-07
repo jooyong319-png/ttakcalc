@@ -63,6 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // 저장된 테마를 하이드레이션 전에 심어 <html> 속성이 서버 렌더와 달라지므로 경고를 억제한다
     <html lang="ko" className={mono.variable} suppressHydrationWarning>
       <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2847198878846961"
+          crossOrigin="anonymous"
+        />
         {/* Pretendard 가변 폰트 — public에서 그대로 서빙한다(외부 CDN 없음).
             한글 서브셋 @font-face가 92개라 번들러에 물리면 파서 스택이 터진다.
             dynamic subset이라 브라우저는 실제로 쓰인 유니코드 범위만 내려받는다. */}
