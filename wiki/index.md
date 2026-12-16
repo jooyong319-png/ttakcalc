@@ -30,6 +30,7 @@ WhenStage(콘서트 캘린더)의 인프라·SEO 노하우를 물려받아 2026-
   요율 데이터 분리, 소득세 근사 방식)
 - [[architecture]] — 라우트, 데이터 흐름(rates.json이 계산기와 콘텐츠를 동시에 생성), 계산 규약
 - [[rates-log]] — **요율·제도 변경 이력**(근거·확인 방법). 이 프로젝트 특유의 감사 기록
+- [[rates-watch]] — **아직 반영 안 된 요율·제도 변화 감시 목록**. `prompts/RATES_WATCHER.md` 루틴이 갱신
 - [[todo]] — 남은 작업
 - [[unified-wiki-inbox]] — 원격 세션이 통합 위키로 보낼 지식을 쌓아두는 곳
 
