@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           등 관계 법령을 준수합니다. 이 방침은 사이트가 어떤 정보를 어떤 이유로 처리하는지 알리기
           위해 마련되었습니다.
         </p>
-        <p className={s.effective}>시행일 {SITE.effectiveDate}</p>
+        <p className={s.effective}>시행일 {SITE.privacyEffectiveDate}</p>
       </header>
 
       <div className={s.body}>
@@ -45,7 +45,8 @@ export default function PrivacyPage() {
         <section>
           <h2>2. 처리하는 개인정보 항목과 목적</h2>
           <p>
-            사이트는 서비스 이용 통계를 위해 아래 정보를 <strong>자동으로</strong> 수집합니다.
+            사이트는 서비스 이용 통계와 광고 게재를 위해 아래 정보를 <strong>자동으로</strong>{' '}
+            수집합니다.
           </p>
           <div className={s.tableWrap} tabIndex={0} role="region" aria-label="수집하는 개인정보 항목">
             <table className={s.table}>
@@ -87,12 +88,24 @@ export default function PrivacyPage() {
                     사업자는 보안·장애 대응을 위해 접속 기록을 일시적으로 보관합니다.
                   </td>
                 </tr>
+                <tr>
+                  <td>
+                    광고 쿠키 및 광고 식별자, 방문한 페이지, 기기·브라우저 정보, IP 주소에 기반한
+                    대략적인 지역
+                  </td>
+                  <td>Google AdSense (쿠키 및 유사 기술)</td>
+                  <td>
+                    광고 게재와 광고 성과 측정, 부정 클릭 방지, 이용자의 관심사에 맞춘 광고 제공을
+                    위해. <strong>계산기에 입력하신 금액은 광고에도 전달되지 않습니다.</strong>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
           <p>
-            수집된 정보는 통계 형태로만 확인하며, 특정 개인을 식별하거나 추적하는 용도로 사용하지
-            않습니다.
+            사이트 운영자는 수집된 정보를 통계 형태로만 확인하며, 특정 개인을 식별하거나 추적하는
+            용도로 사용하지 않습니다. 광고 쿠키를 통한 정보 처리는 Google이 자체 정책에 따라
+            수행하며, 자세한 내용은 아래 7항에 적었습니다.
           </p>
         </section>
 
@@ -102,6 +115,10 @@ export default function PrivacyPage() {
             <li>
               Google Analytics 수집 데이터: <strong>수집일로부터 14개월</strong> (Google Analytics의
               데이터 보관 설정에 따르며, 기간 경과 후 자동 삭제됩니다)
+            </li>
+            <li>
+              Google AdSense 광고 쿠키: Google의 정책에 따른 기간(쿠키별로 다름) 동안 이용자의
+              브라우저에 저장되며, 이용자가 언제든 직접 삭제할 수 있습니다
             </li>
             <li>호스팅 사업자의 접속 로그: 사업자의 정책에 따른 기간 경과 후 자동 삭제</li>
           </ul>
@@ -144,6 +161,14 @@ export default function PrivacyPage() {
                   </td>
                 </tr>
                 <tr>
+                  <td>Google LLC</td>
+                  <td>광고 게재 및 광고 성과 측정 (Google AdSense)</td>
+                  <td>
+                    미국 · 위 2항의 광고 관련 자동 수집 항목 · 이용자가 사이트에 접속하는 시점에
+                    네트워크를 통해 전송
+                  </td>
+                </tr>
+                <tr>
                   <td>Vercel Inc.</td>
                   <td>웹사이트 호스팅 및 콘텐츠 전송</td>
                   <td>미국 등 · IP 주소를 포함한 접속 기록 · 접속 시점에 자동 생성</td>
@@ -175,11 +200,42 @@ export default function PrivacyPage() {
           <h2>7. 쿠키의 운영과 거부 방법</h2>
           <p>
             쿠키는 웹사이트가 이용자의 브라우저에 저장하는 작은 텍스트 파일입니다. 사이트는 이용
-            통계를 위한 쿠키와, 이용자가 선택한 화면 테마(밝게/어둡게)를 기억하기 위한 저장소를
-            사용합니다. 테마 정보는 기기 안에만 남고 외부로 전송되지 않습니다.
+            통계를 위한 쿠키, 광고를 위한 쿠키, 그리고 이용자가 선택한 화면 테마(밝게/어둡게)를
+            기억하기 위한 저장소를 사용합니다. 테마 정보는 기기 안에만 남고 외부로 전송되지
+            않습니다.
           </p>
-          <p>이용자는 다음 방법으로 통계 수집을 거부할 수 있습니다.</p>
+          <h3>광고 쿠키</h3>
+          <p>
+            사이트는 Google AdSense를 통해 광고를 게재합니다. <strong>Google을 비롯한 제3자 광고
+            사업자는 쿠키를 사용해 이용자가 이 사이트와 다른 웹사이트를 방문한 기록을 바탕으로
+            광고를 게재합니다.</strong> Google은 광고 쿠키를 사용함으로써, 이용자가 이 사이트나
+            인터넷의 다른 사이트를 방문한 기록에 기반해 Google과 그 파트너가 광고를 게재할 수
+            있습니다. Google이 이 정보를 어떻게 사용하는지는{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google 파트너 사이트 데이터 사용 안내
+            </a>
+            에서 확인하실 수 있습니다.
+          </p>
+          <p>이용자는 다음 방법으로 통계 수집과 맞춤 광고를 거부할 수 있습니다.</p>
           <ul>
+            <li>
+              <strong>Google 맞춤 광고 끄기</strong> —{' '}
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+                Google 광고 설정
+              </a>
+              에서 맞춤 광고를 사용 중지할 수 있습니다. 사용 중지해도 광고는 표시되지만 관심사에
+              기반하지 않은 일반 광고가 됩니다
+            </li>
+            <li>
+              <strong>제3자 광고 사업자의 맞춤 광고 끄기</strong> —{' '}
+              <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">
+                www.aboutads.info/choices
+              </a>
+            </li>
             <li>
               <strong>브라우저 설정</strong> — 크롬: 설정 &gt; 개인정보 보호 및 보안 &gt; 서드파티
               쿠키 / 사파리: 환경설정 &gt; 개인정보 보호 / 엣지: 설정 &gt; 쿠키 및 사이트 권한
@@ -246,7 +302,11 @@ export default function PrivacyPage() {
             이 방침의 내용이 추가·삭제·수정될 경우 시행 7일 전부터 사이트를 통해 공지합니다. 다만
             이용자의 권리에 중대한 영향을 주는 변경은 30일 전에 공지합니다.
           </p>
-          <p className={s.effective}>시행일 {SITE.effectiveDate}</p>
+          <p className={s.effective}>시행일 {SITE.privacyEffectiveDate}</p>
+          <ul>
+            <li>2026-12-16 — Google AdSense 광고 쿠키 관련 내용 추가(2·3·5·7항)</li>
+            <li>2026-08-12 — 이전 방침 시행</li>
+          </ul>
         </section>
       </div>
     </div>
