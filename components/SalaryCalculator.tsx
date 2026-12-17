@@ -106,7 +106,7 @@ export function SalaryCalculator({ years, defaultYear }: Props) {
               onChange={e => setDependents(Math.max(1, Number(e.target.value)))}
               className={s.input} />
           </Field>
-          <Field label="20세 이하 자녀">
+          <Field label="8세 이상 20세 이하 자녀">
             <input type="number" min={0} max={10} value={children}
               onChange={e => setChildren(Math.max(0, Number(e.target.value)))}
               className={s.input} />

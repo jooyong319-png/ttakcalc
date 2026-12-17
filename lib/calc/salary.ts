@@ -87,7 +87,7 @@ function earnedIncomeTaxCredit(calculatedTax: number, grossAnnual: number): numb
   return Math.min(credit, limit);
 }
 
-/** 자녀 세액공제 — 8세 이상 자녀 기준(1명 25만, 2명 55만, 3명부터 1명당 40만 추가). */
+/** 자녀 세액공제 — 간이세액표(소득세법 시행령 별표 2) 기준 8세 이상 20세 이하 자녀(1명 25만, 2명 55만, 3명부터 1명당 40만 추가). */
 function childTaxCredit(children: number): number {
   if (children <= 0) return 0;
   if (children === 1) return 250_000;

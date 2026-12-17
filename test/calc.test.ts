@@ -11,7 +11,7 @@ import { calcSalary } from '../lib/calc/salary';
 import { calcSeverance, calcFreelancer, calcUnemployment, calcHolidayPay } from '../lib/calc/labor';
 import { calcAcquisitionTax, calcBrokerage, calcLoan } from '../lib/calc/property';
 import { calcCarTax, calcPropertyTax } from '../lib/calc/localTax';
-import { calcComprehensiveTax, calcYearEnd, calcParentalLeave } from '../lib/calc/income';
+import { calcComprehensiveTax, calcYearEnd, calcParentalLeave, childCreditMinAge } from '../lib/calc/income';
 import { calcReverseSalary, calcEmployerCost, calcEmploymentCompare } from '../lib/calc/compare';
 import { calcExchange, parseCurUnit } from '../lib/exchange';
 import { calcArea, calcVat, calcPercent, calcCompound } from '../lib/calc/basic';
@@ -481,6 +481,12 @@ test('연말정산 — 기납부세액이 결정세액보다 많으면 환급', 
   });
   assert.equal(r.refund, true);
   assert.equal(Math.abs(r.balance), 5_000_000 - r.finalTax);
+});
+
+// 소득세법 부칙 <법률 제21548호, 2026. 4. 21.> 제2조 — 해마다 한 살씩 오른다
+test('연말정산 — 자녀세액공제 하한 나이가 귀속연도별로 맞다', () => {
+  const expected = { '2025': 8, '2026': 9, '2027': 10, '2028': 11, '2029': 12, '2030': 13, '2031': 13 };
+  for (const [y, age] of Object.entries(expected)) assert.equal(childCreditMinAge(y), age, `${y}년 귀속`);
 });
 
 // 같은 조건이면 두 계산 경로가 크게 어긋나면 안 된다(한쪽만 고치는 실수 감지)

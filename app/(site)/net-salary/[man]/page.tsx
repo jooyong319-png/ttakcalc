@@ -127,7 +127,7 @@ export default function NetSalaryPage({ params }: { params: { man: string } }) {
         <AnswerSection title="계산 조건">
           <Assumptions items={[
             <>부양가족 <strong>{ASSUMPTION.dependents}명</strong> (본인만)</>,
-            <>8세 이상 자녀 <strong>{ASSUMPTION.childrenUnder20}명</strong></>,
+            <>8세 이상 20세 이하 자녀 <strong>{ASSUMPTION.childrenUnder20}명</strong></>,
             <>월 비과세액 <strong>{won(nonTaxable)}원</strong> (식대 한도)</>,
           ]} />
           <AnswerNote>

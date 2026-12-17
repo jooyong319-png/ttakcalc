@@ -169,7 +169,19 @@ export function earnedIncomeTaxCredit(calculatedTax: number, gross: number): num
   return Math.min(credit, limit);
 }
 
-/** 자녀 세액공제 — 8세 이상 자녀 기준. */
+/**
+ * 연말정산 자녀세액공제의 하한 나이.
+ * 소득세법 제59조의2①, 부칙 <법률 제21548호, 2026. 4. 21.> 제2조:
+ * 2026년 귀속 9세, 2027년 10세, 2028년 11세, 2029년 12세, 2030년부터 13세.
+ * 단 2017년생은 이 단계 적용에서 빠져 13세가 되는 2030년부터 대상이다(같은 조 ③).
+ * 월급 원천징수(간이세액표)는 별개로 8세 이상 20세 이하 기준이다 — 여기 값을 쓰지 말 것.
+ */
+export function childCreditMinAge(year: string): number {
+  const y = Number(year);
+  return y <= 2025 ? 8 : Math.min(13, 9 + (y - 2026));
+}
+
+/** 자녀 세액공제 — 대상 자녀 수 기준. 나이 요건은 childCreditMinAge 참고. */
 export function childTaxCredit(children: number): number {
   if (children <= 0) return 0;
   if (children === 1) return 250_000;

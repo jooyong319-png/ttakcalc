@@ -45,7 +45,7 @@ export function ReverseSalaryCalc({ year }: { year: string }) {
               <span className={s.unit}>명</span>
             </div>
           </Field>
-          <Field label="8세 이상 자녀">
+          <Field label="8세 이상 20세 이하 자녀">
             <div className={s.row}>
               <input type="number" step={1} min={0} className={`${s.input} num`} value={childrenUnder20}
                 onChange={e => setChildren(Math.max(0, Number(e.target.value)))} />

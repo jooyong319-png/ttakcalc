@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { calcCarTax, calcPropertyTax } from '@/lib/calc/localTax';
-import { calcComprehensiveTax, calcYearEnd, calcParentalLeave } from '@/lib/calc/income';
+import { calcComprehensiveTax, calcYearEnd, calcParentalLeave, childCreditMinAge } from '@/lib/calc/income';
 import { Breakdown, InputCard, Field, calcStyles as s } from './Breakdown';
 import { AmountInput } from './AmountInput';
 
@@ -232,7 +232,8 @@ export function YearEndCalc({ year }: { year: string }) {
               <span className={s.unit}>명</span>
             </div>
           </Field>
-          <Field label="8세 이상 자녀">
+          <Field label={`${childCreditMinAge(year)}세 이상 자녀`}
+            hint={year >= '2026' && year <= '2029' ? '2017년생 제외 — 2016년 이전 출생, 20세 이하' : '20세 이하'}>
             <div className={s.row}>
               <input type="number" step={1} min={0} className={`${s.input} num`} value={childrenUnder20}
                 onChange={e => setChildren(Math.max(0, Number(e.target.value)))} />
