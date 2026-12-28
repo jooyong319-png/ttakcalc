@@ -109,3 +109,10 @@
   color: var(--accent); font-weight: 700;
   text-decoration: underline; text-underline-offset: 2px;
 }
+@media (max-width: 560px) {
+  .cards { gap: .55rem; }
+  .card { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; padding: .85rem; }
+  .cardIcon { grid-row: span 2; align-self: center; margin-bottom: 0; }
+  .cardGo { display: none; }
+  .cardDesc { word-break: keep-all; }
+}

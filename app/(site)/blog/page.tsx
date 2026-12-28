@@ -32,12 +32,9 @@ export default function BlogIndexPage() {
 
       <header className={s.head}>
         <p className={s.eyebrow}>블로그</p>
-        <h1 className={s.title}>계산기가 답하지 못하는 것</h1>
+        <h1 className={s.title}>계산에 필요한 생활 정보</h1>
         <p className={s.lead}>
-          세금을 <strong>언제</strong> 내는지, <strong>왜</strong> 그 금액이 나오는지,
-          무엇을 조심해야 하는지를 근거 조문과 함께 풀어 씁니다. 글에 나오는 요율과 금액은
-          손으로 적지 않고 <Link href="/changes">계산기와 같은 데이터</Link>에서 가져오므로,
-          제도가 바뀌면 글의 숫자도 함께 바뀝니다.
+          세금과 급여를 사례로 풀어봤어요. <Link href="/changes">바뀐 제도 보기 →</Link>
         </p>
       </header>
 
@@ -51,7 +48,7 @@ export default function BlogIndexPage() {
                 <time className="num" dateTime={p.date}>{p.date}</time>
                 {p.tags.length > 0 && (
                   <span className={s.tags}>
-                    {p.tags.map(t => <span key={t} className={s.tag}>{t}</span>)}
+                    {p.tags.slice(0, 2).map(t => <span key={t} className={s.tag}>{t}</span>)}
                   </span>
                 )}
               </p>

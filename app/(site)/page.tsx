@@ -1,3 +1,4 @@
+import { CalcIcon } from '@/components/CalcIcon';
 import type { Metadata } from 'next';
 import { latestYear, getRates } from '@/lib/rates';
 import { CATEGORIES, calcCount } from '@/lib/catalog';
@@ -25,18 +26,16 @@ export default function HomePage() {
 
   return (
     <div className="container">
-      {/* 히어로 = 검색. 계산기가 계속 늘어날 예정이라 슬로건을 읽히는 것보다
-          찾는 걸 바로 찾게 하는 게 낫다. 설명은 검색 아래 한 줄로 줄인다. */}
       <section className={styles.hero}>
-        {/* h1을 화면에서만 감춘다. 검색이 첫 화면을 다 쓰는 구성이라 큰 제목을 둘 자리가 없지만,
-            페이지에 h1이 아예 없으면 검색엔진과 스크린리더가 이 페이지가 뭔지 알 수 없다. */}
-        <h1 className="sr-only">딱칼크 — 연봉·세금·부동산 계산기</h1>
+        <p className={styles.lead}>{rates.label} 기준 · 계산기 {calcCount()}종</p>
+        <h1 className={styles.title}>딱 필요한 <span className={styles.mark}>계산</span>을 찾아보세요</h1>
         <CalcSearch />
-        <p className={styles.lead}>
-          계산기 <strong>{calcCount()}종</strong> · {rates.label} 제도 반영 ·
-          <strong>&ldquo;월급&rdquo;, &ldquo;복비&rdquo;</strong>처럼 편한 말이나{' '}
-          <strong>숫자만</strong>(예: 5000) 넣어도 찾아드립니다.
-        </p>
+        <nav className={styles.shortcuts} aria-label="빠른 계산">
+          <a href="/calc/salary">연봉 실수령액</a>
+          <a href="/calc/reverse-salary">연봉 역산</a>
+          <a href="/calc/severance">퇴직금</a>
+          <a href="/calc/car-tax">자동차세</a>
+        </nav>
       </section>
 
       {/*
@@ -61,6 +60,13 @@ export default function HomePage() {
               </a>
             </li>
           ))}
+          <li className={styles.c1}>
+            <a href="/net-salary" className={styles.qa}>
+              <span className={styles.qaQ}>원하는 실수령액이 있다면</span>
+              <strong className={styles.qaA}>연봉 역산표 →</strong>
+              <span className={styles.qaNote}>월급별 세전 연봉 비교</span>
+            </a>
+          </li>
         </ul>
         <p className={styles.qaFoot}>
           {rates.label} 기준 · 부양가족 본인 1명 · 월 비과세액 {rates.nonTaxable.mealAllowanceMonthlyMax.toLocaleString('ko-KR')}원 기준.
@@ -70,13 +76,13 @@ export default function HomePage() {
 
       {/* 카테고리 — 대표 계산기만 보여주고 나머지는 허브로 */}
       {CATEGORIES.map(c => {
-        const featured = c.calcs.filter(x => x.featured);
+        const featured = c.calcs.filter(x => x.featured).slice(0, 3);
         const rest = c.calcs.length - featured.length;
         return (
           <section key={c.slug} className={`${styles.group} ${styles[c.tone]}`}>
             <div className={styles.groupHead}>
               <h2 className={styles.groupTitle}>
-                <span className={styles.groupIcon} aria-hidden="true">{c.icon}</span>
+                <span className={styles.groupIcon} aria-hidden="true"><CalcIcon icon={c.icon} /></span>
                 {c.name}
               </h2>
               <span className={styles.groupTagline}>{c.tagline}</span>
@@ -88,20 +94,20 @@ export default function HomePage() {
               {featured.map(x => (
                 <li key={x.href}>
                   <a href={x.href} className={styles.card}>
-                    <span className={styles.cardIcon} aria-hidden="true">{x.icon}</span>
+                    <span className={styles.cardIcon} aria-hidden="true"><CalcIcon icon={x.icon} /></span>
                     <span className={styles.cardName}>{x.name}</span>
                     <span className={styles.cardDesc}>{x.desc}</span>
-                    <span className={styles.cardGo}>계산하기 →</span>
+                    <span className={styles.cardGo}>{x.kind === 'table' ? '표 보기' : '계산하기'} →</span>
                   </a>
                 </li>
               ))}
               {rest > 0 && (
                 <li>
                   <a href={`/c/${c.slug}`} className={`${styles.card} ${styles.cardMore}`}>
-                    <span className={styles.cardIcon} aria-hidden="true">+</span>
+                    <span className={styles.cardIcon} aria-hidden="true"><CalcIcon icon="+" /></span>
                     <span className={styles.cardName}>{c.name} 계산기 {rest}개 더</span>
                     <span className={styles.cardDesc}>
-                      {c.calcs.filter(x => !x.featured).slice(0, 3).map(x => x.name).join(' · ')}
+                      {c.calcs.filter(x => !featured.includes(x)).slice(0, 3).map(x => x.name).join(' · ')}
                       {rest > 3 ? ' 외' : ''}
                     </span>
                     <span className={styles.cardGo}>전체 보기 →</span>

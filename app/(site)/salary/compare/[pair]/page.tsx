@@ -180,18 +180,18 @@ export default function SalaryComparePage({ params }: { params: { pair: string }
               {deltas.map(d => (
                 <tr key={d.name}>
                   <th scope="row">{d.name}</th>
-                  <td className="num">{won(d.from)}원</td>
-                  <td className="num">{won(d.to)}원</td>
-                  <td className={`num ${d.diff > 0 ? s.more : s.same}`}>
+                  <td data-label={`연봉 ${manLabel(from)}`} className="num">{won(d.from)}원</td>
+                  <td data-label={`연봉 ${manLabel(to)}`} className="num">{won(d.to)}원</td>
+                  <td data-label={`증가`} className={`num ${d.diff > 0 ? s.more : s.same}`}>
                     {d.diff > 0 ? `+${won(d.diff)}원` : '변화 없음'}
                   </td>
                 </tr>
               ))}
               <tr className={s.totalRow}>
                 <th scope="row">공제 합계</th>
-                <td className="num">{won(lo.totalDeduction)}원</td>
-                <td className="num">{won(hi.totalDeduction)}원</td>
-                <td className={`num ${s.more}`}>
+                <td data-label={`연봉 ${manLabel(from)}`} className="num">{won(lo.totalDeduction)}원</td>
+                <td data-label={`연봉 ${manLabel(to)}`} className="num">{won(hi.totalDeduction)}원</td>
+                <td data-label={`증가`} className={`num ${s.more}`}>
                   +{won(hi.totalDeduction - lo.totalDeduction)}원
                 </td>
               </tr>

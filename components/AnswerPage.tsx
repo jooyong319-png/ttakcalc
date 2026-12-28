@@ -70,7 +70,7 @@ export function AnswerTable({ children, label }: { children: ReactNode; label?: 
   // 정지점이 생기므로 이름도 함께 붙인다 — 감싸는 섹션 제목을 넘겨 쓰면 된다.
   return (
     <div className={s.tableWrap} tabIndex={0} role="region" aria-label={label ?? '표'}>
-      <table className={s.table}>{children}</table>
+      <table className={s.table} data-responsive-table="">{children}</table>
     </div>
   );
 }

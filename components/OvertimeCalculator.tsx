@@ -71,6 +71,7 @@ export function OvertimeCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel={r.applies ? '받아야 할 수당' : '받아야 할 임금 (가산 없음)'}
         headlineValue={r.total}
         headlineSub={

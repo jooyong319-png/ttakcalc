@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { calculatorFromPath, trackCalculate } from '../lib/analytics';
+import { createSalaryCompareTracker, calculatorFromPath, trackCalculate } from '../lib/analytics';
 
 test('사용측정 — 계산기 경로에서 이름을 뽑는다', () => {
   assert.equal(calculatorFromPath('/calc/salary'), 'salary');
@@ -49,4 +49,23 @@ test('사용측정 — 분석 도구가 없어도 조용히 넘어간다', () =>
   (globalThis as { window?: unknown }).window = { location: { pathname: '/calc/salary' } };
   assert.doesNotThrow(() => trackCalculate('salary'));
   delete (globalThis as { window?: unknown }).window;
+});
+
+test('연봉 비교 — 빠른 클릭에도 노출과 클릭을 차례로 한 번씩만 보내며 금액은 제외한다', () => {
+  const sent: unknown[][] = [];
+  (globalThis as { window?: unknown }).window = { gtag: (...args: unknown[]) => sent.push(args) };
+  try {
+    const track = createSalaryCompareTracker();
+    track('click');
+    track('view');
+    track('click');
+    const next = createSalaryCompareTracker();
+    next('view');
+    next('view');
+    assert.deepEqual(sent, [
+      ['event', 'salary_compare_view'], ['event', 'salary_compare_click'], ['event', 'salary_compare_view'],
+    ]);
+  } finally {
+    delete (globalThis as { window?: unknown }).window;
+  }
 });

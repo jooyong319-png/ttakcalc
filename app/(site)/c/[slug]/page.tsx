@@ -1,3 +1,4 @@
+import { CalcIcon } from '@/components/CalcIcon';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, categoryBySlug } from '@/lib/catalog';
@@ -33,7 +34,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           <span aria-hidden="true"> · </span>{rates.label} 기준
         </p>
         <h1 className={s.title}>
-          <span className={s.icon} aria-hidden="true">{c.icon}</span>
+          <span className={s.icon} aria-hidden="true"><CalcIcon icon={c.icon} /></span>
           {c.name} 계산기
         </h1>
         <p className={s.lead}>{c.description}</p>
@@ -43,7 +44,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         {c.calcs.map(x => (
           <li key={x.href}>
             <a href={x.href} className={s.card}>
-              <span className={s.cardIcon} aria-hidden="true">{x.icon}</span>
+              <span className={s.cardIcon} aria-hidden="true"><CalcIcon icon={x.icon} /></span>
               <span className={s.cardName}>{x.name}</span>
               <span className={s.cardDesc}>{x.desc}</span>
               <span className={s.cardGo}>계산하기 →</span>
@@ -58,7 +59,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           {others.map(o => (
             <li key={o.slug} className={s[o.tone]}>
               <a href={`/c/${o.slug}`} className={s.otherCard}>
-                <span className={s.otherIcon} aria-hidden="true">{o.icon}</span>
+                <span className={s.otherIcon} aria-hidden="true"><CalcIcon icon={o.icon} /></span>
                 <span>
                   <strong className={s.otherName}>{o.name}</strong>
                   <span className={s.otherTagline}>{o.tagline}</span>

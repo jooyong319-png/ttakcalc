@@ -140,9 +140,9 @@ export default function PropertyTaxPage({ params }: { params: { man: string } })
                     {c.label}
                     {c.oneHouse && <span className={s.badge}>기준</span>}
                   </th>
-                  <td className="num">{pct(c.r.fairMarketRatio, 0)}</td>
-                  <td className="num">{won(c.r.taxBase)}원</td>
-                  <td className="num">{won(c.r.total)}원</td>
+                  <td data-label="공정시장가액비율" className="num">{pct(c.r.fairMarketRatio, 0)}</td>
+                  <td data-label="과세표준" className="num">{won(c.r.taxBase)}원</td>
+                  <td data-label="연간 총액" className="num">{won(c.r.total)}원</td>
                 </tr>
               ))}
             </tbody>

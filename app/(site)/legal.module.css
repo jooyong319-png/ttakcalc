@@ -114,3 +114,10 @@
 /* 컨테이너를 홈과 같은 1040px로 넓혔지만(2026-09-08), **읽는 본문은 줄이 길어지면
    눈이 다음 줄을 못 찾는다.** 컨테이너 폭과 글줄 폭은 따로 정한다. */
 .body { max-width: 46rem; }
+@media (max-width: 600px) {
+  .table[data-responsive-table] { min-width: 0; }
+  .table[data-responsive-table] tbody tr td:nth-child(n) {
+    display: block; width: 100%; overflow-wrap: anywhere; padding-block: .4rem;
+  }
+  .table[data-responsive-table] td::before { display: block; font-weight: 700; color: var(--ink); }
+}

@@ -166,12 +166,12 @@ export default function InheritanceTaxPage({ params }: { params: { man: string }
             {cases.map(c => (
               <tr key={c.label}>
                 <th scope="row">{c.label}</th>
-                <td>
+                <td data-label="적용된 공제">
                   {c.r.usedLumpSum ? '일괄공제' : '기초+인적공제'}
                   {c.hasSpouse && ' + 배우자공제'}
                 </td>
-                <td className="num">{won(c.r.totalDeduction)}원</td>
-                <td className="num">{won(c.r.finalTax)}원</td>
+                <td data-label="공제 합계" className="num">{won(c.r.totalDeduction)}원</td>
+                <td data-label="상속세" className="num">{won(c.r.finalTax)}원</td>
               </tr>
             ))}
           </tbody>
@@ -203,23 +203,23 @@ export default function InheritanceTaxPage({ params }: { params: { man: string }
           <tbody>
             <tr>
               <th scope="row">일괄공제</th>
-              <td className="num">{won(h.lumpSumDeduction)}원</td>
-              <td>기초공제 {won(h.basicDeduction)}원 + 인적공제와 비교해 큰 쪽 (제21조)</td>
+              <td data-label="금액" className="num">{won(h.lumpSumDeduction)}원</td>
+              <td data-label="근거">기초공제 {won(h.basicDeduction)}원 + 인적공제와 비교해 큰 쪽 (제21조)</td>
             </tr>
             <tr>
               <th scope="row">배우자 상속공제</th>
-              <td className="num">{won(h.spouseMin)}~{won(h.spouseMax)}원</td>
-              <td>실제 상속액 한도, 법정상속분과 30억 중 작은 값까지 (제19조)</td>
+              <td data-label="금액" className="num">{won(h.spouseMin)}~{won(h.spouseMax)}원</td>
+              <td data-label="근거">실제 상속액 한도, 법정상속분과 30억 중 작은 값까지 (제19조)</td>
             </tr>
             <tr>
               <th scope="row">자녀공제</th>
-              <td className="num">1명당 {won(h.childDeduction)}원</td>
-              <td>미성년자는 19세까지 연 {won(h.minorPerYear)}원 추가 (제20조)</td>
+              <td data-label="금액" className="num">1명당 {won(h.childDeduction)}원</td>
+              <td data-label="근거">미성년자는 19세까지 연 {won(h.minorPerYear)}원 추가 (제20조)</td>
             </tr>
             <tr>
               <th scope="row">금융재산 상속공제</th>
-              <td className="num">최대 {won(h.financial.cap)}원</td>
-              <td>순금융재산의 {h.financial.rate * 100}% (제22조)</td>
+              <td data-label="금액" className="num">최대 {won(h.financial.cap)}원</td>
+              <td data-label="근거">순금융재산의 {h.financial.rate * 100}% (제22조)</td>
             </tr>
           </tbody>
         </AnswerTable>

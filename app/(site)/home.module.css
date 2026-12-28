@@ -1,5 +1,5 @@
 /* 검색 유입이 첫 답에 바로 닿도록 히어로는 최소한으로 */
-.hero { padding: 2.4rem 0 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+.hero { padding: 2.4rem 0 1.6rem; display: flex; flex-direction: column; gap: .8rem; max-width: 44rem; margin: auto; align-items: center; }
 
 .title {
   font-size: clamp(1.6rem, 4.5vw, 2.3rem);
@@ -17,7 +17,7 @@
 }
 .lead {
   margin: 0;
-  color: var(--ink-soft); font-size: 0.97rem; line-height: 1.6;
+  color: var(--ink-soft); font-size: .84rem; font-weight: 600; line-height: 1.6;
   max-width: 34rem;
 }
 
@@ -35,9 +35,8 @@
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem;
 }
-@media (max-width: 1000px) { .qaGrid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1000px) { .qaGrid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .qaGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .qaGrid { grid-template-columns: 1fr; } }
 
 .qa {
   height: 100%;
@@ -100,7 +99,6 @@
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem;
 }
 @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
 
 .card {
   height: 100%;
@@ -131,7 +129,7 @@
   font-size: 1.05rem; font-weight: 700; line-height: 1;
   margin-bottom: 0.8rem;
 }
-.cardName { font-size: 0.97rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; }
+.cardName { font-size: .84rem; font-weight: 600; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; }
 .cardDesc { font-size: 0.79rem; line-height: 1.5; margin-top: 0.15rem; color: var(--tone-soft); }
 .cardMore .cardDesc { color: var(--ink-faint); }
 /* 화살표는 아래에 붙여 카드 높이가 달라도 줄이 맞는다 */
@@ -177,3 +175,30 @@
 .c2 { --tone-bg: var(--c2-bg); --tone-ink: var(--c2-ink); --tone-soft: var(--c2-soft); --tone-key: var(--c2-key); }
 .c3 { --tone-bg: var(--c3-bg); --tone-ink: var(--c3-ink); --tone-soft: var(--c3-soft); --tone-key: var(--c3-key); }
 .c4 { --tone-bg: var(--c4-bg); --tone-ink: var(--c4-ink); --tone-soft: var(--c4-soft); --tone-key: var(--c4-key); }
+.title { margin: 0 0 .35rem; text-align: center; }
+.shortcuts { display: flex; gap: .45rem; flex-wrap: wrap; justify-content: center; }
+.shortcuts a {
+  padding: .45rem .85rem; border-radius: 99px; background: var(--paper-sunken);
+  font-size: .85rem; font-weight: 600;
+}
+.shortcuts a:hover { background: var(--accent-soft); color: var(--accent); }
+.sectionTitle { font-size: 1rem; letter-spacing: -.02em; color: var(--ink); }
+.qa, .card { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .hero { padding: 1.45rem 0 1.1rem; gap: .65rem; }
+  .title { font-size: clamp(1.24rem, 6vw, 1.65rem); }
+  .shortcuts { gap: .3rem; }
+  .shortcuts a { font-size: .77rem; padding: .55rem .5rem; }
+  .cards, .qaGrid { gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card, .qa { padding: .8rem .65rem; }
+  .qaA { font-size: clamp(.88rem, 4vw, 1.1rem); }
+  .qaQ { min-height: 2.9em; }
+  .cardIcon { width: 28px; height: 28px; margin-bottom: .5rem; }
+  .cardName { font-size: .92rem; }
+  .cardGo, .groupTagline { display: none; }
+  .groupHead { align-items: center; }
+  .band { padding: 1rem; }
+}
+@media (max-width: 360px) {
+  .shortcuts a { padding-inline: .31rem; font-size: .74rem; }
+}

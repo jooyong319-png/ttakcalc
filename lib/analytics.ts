@@ -37,3 +37,25 @@ export function trackCalculate(calculator: string): void {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   window.gtag('event', 'calculate', { calculator });
 }
+
+/** 한 페이지의 첫 노출과 첫 열기만 기록한다. 입력값이나 계산 결과는 받지 않는다. */
+export function createSalaryCompareTracker() {
+  let viewed = false;
+  let clicked = false;
+  return (action: 'view' | 'click') => {
+    if (typeof window === 'undefined' || !window.gtag || clicked) return;
+    try {
+      // 키보드나 빠른 클릭이 관찰 콜백보다 먼저 올 수도 있다.
+      if (!viewed) {
+        window.gtag('event', 'salary_compare_view');
+        viewed = true;
+      }
+      if (action === 'click') {
+        window.gtag('event', 'salary_compare_click');
+        clicked = true;
+      }
+    } catch {
+      // 분석 스크립트 오류가 비교를 막지 않게 한다.
+    }
+  };
+}

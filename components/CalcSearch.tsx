@@ -1,4 +1,5 @@
 'use client';
+import { CalcIcon } from '@/components/CalcIcon';
 import { useState, useMemo, useRef, useId, useEffect } from 'react';
 import { SEARCH_ITEMS, type SearchItem } from '@/lib/search';
 import s from './CalcSearch.module.css';
@@ -91,7 +92,7 @@ export function CalcSearch() {
   return (
     <div className={s.box} ref={boxRef}>
       <div className={s.field}>
-        <span className={s.icon} aria-hidden="true">⌕</span>
+        <span className={s.icon} aria-hidden="true"><CalcIcon icon="⌕" /></span>
         <input
           type="search"
           className={s.input}
@@ -99,7 +100,7 @@ export function CalcSearch() {
           onChange={e => { setQ(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="뭘 계산해 드릴까요?"
+          placeholder="계산기 이름이나 금액 검색"
           aria-label="계산기 검색"
           role="combobox"
           aria-expanded={show}
@@ -127,7 +128,7 @@ export function CalcSearch() {
                 >
                   {h.kind === 'calc' ? (
                     <>
-                      <span className={s.hitIcon} aria-hidden="true">{h.item.icon}</span>
+                      <span className={s.hitIcon} aria-hidden="true"><CalcIcon icon={h.item.icon} /></span>
                       <span className={s.hitBody}>
                         <span className={s.hitName}>{h.item.name}</span>
                         <span className={s.hitDesc}>{h.item.desc}</span>

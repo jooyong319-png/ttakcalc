@@ -198,9 +198,9 @@ export default function CarTaxAgePage({ params }: { params: { cc: string; age: s
                       {a === age ? `${a}년` : <a href={`/car-tax/${cc}/${a}`}>{a}년</a>}
                       {a === age && <span className={s.badge}>이 페이지</span>}
                     </th>
-                    <td className="num">{x.ageDiscountRate > 0 ? pct(x.ageDiscountRate, 0) : '—'}</td>
-                    <td className="num">{won(x.total)}원</td>
-                    <td className="num">{won(x.prepayments[0].payable)}원</td>
+                    <td data-label="경감률" className="num">{x.ageDiscountRate > 0 ? pct(x.ageDiscountRate, 0) : '—'}</td>
+                    <td data-label="연간 총액" className="num">{won(x.total)}원</td>
+                    <td data-label="1월 연납 시" className="num">{won(x.prepayments[0].payable)}원</td>
                   </tr>
                 );
               })}
@@ -228,8 +228,8 @@ export default function CarTaxAgePage({ params }: { params: { cc: string; age: s
                     {p.month}월
                     {p.month === 1 && <span className={s.badge}>가장 유리</span>}
                   </th>
-                  <td className="num">{won(p.discount)}원</td>
-                  <td className="num">{won(p.payable)}원</td>
+                  <td data-label="공제액" className="num">{won(p.discount)}원</td>
+                  <td data-label="납부액" className="num">{won(p.payable)}원</td>
                 </tr>
               ))}
             </tbody>

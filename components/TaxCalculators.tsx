@@ -191,6 +191,7 @@ export function ComprehensiveTaxCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel={r.refund ? '환급 예상액' : '추가 납부 예상액'}
         headlineValue={Math.abs(r.balance)}
         headlineSub={`결정세액 ${fmt(r.finalTax)}원 · 기납부 ${fmt(r.withheldTax)}원`}
@@ -255,6 +256,7 @@ export function YearEndCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel={r.refund ? '환급 예상액' : '추가 납부 예상액'}
         headlineValue={Math.abs(r.balance)}
         headlineSub={`결정세액 ${fmt(r.finalTax)}원 · 기납부 ${fmt(r.withheldTax)}원`}

@@ -172,9 +172,9 @@ export default function SalaryAmountPage({ params }: { params: { man: string } }
                     {y.label}
                     {y.year === year && <span className={s.badge}>현재</span>}
                   </th>
-                  <td className="num">{won(y.monthlyNet)}원</td>
+                  <td data-label="월 실수령액" className="num">{won(y.monthlyNet)}원</td>
                   {/* 0을 "−0원"으로 찍지 않는다 — 요율이 안 바뀐 해는 실제로 변동이 없다 */}
-                  <td className={`num ${!y.delta ? s.same : y.delta < 0 ? s.down : s.up}`}>
+                  <td data-label="전년 대비" className={`num ${!y.delta ? s.same : y.delta < 0 ? s.down : s.up}`}>
                     {y.delta === null
                       ? '—'
                       : y.delta === 0

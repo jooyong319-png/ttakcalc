@@ -154,10 +154,15 @@
    거기서 전체 목록을 본다 — 길이 막히지 않는다. */
 @media (hover: none), (max-width: 860px) {
   .panel { display: none; }
-  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .tab { padding: 0.5rem 0.55rem; font-size: 0.82rem; }
-  .inner { gap: 0.7rem; }
+  .tab { padding: .5rem .4rem; }
 }
-@media (max-width: 560px) {
-  .plain { display: none; }
+@media (max-width: 860px) {
+  .inner { flex-wrap: wrap; gap: 0 .9rem; padding: .15rem 4% 0; }
+  .wordmark { margin-right: auto; }
+  .plain { display: flex; align-items: center; min-height: 42px; font-size: .81rem; }
+  .tabs { order: 5; width: 100%; justify-content: space-between; }
+  .tab { min-height: 44px; font-size: .85rem; padding: .35rem .25rem; }
 }
+@media (max-width: 450px) { .tabIcon { display: none; } }
+@media (max-width: 360px) { .tab { font-size: .78rem; padding-inline: .1rem; } }
+@media (max-height: 540px) { .header { position: static; } }

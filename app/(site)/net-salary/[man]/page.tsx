@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { SalaryCompare } from '@/components/SalaryCompare';
 import { Breakdown } from '@/components/Breakdown';
 import {
   AnswerPage, AnswerSection, AnswerNote, Assumptions, AnswerTable, AnswerNav,
@@ -112,6 +113,8 @@ export default function NetSalaryPage({ params }: { params: { man: string } }) {
         }
       >
         <Breakdown
+          action={<SalaryCompare key={man} year={year} target={r.annualSalary} net={r.actual.monthlyNet}
+          {...ASSUMPTION} monthlyNonTaxable={nonTaxable} />}
           headlineLabel="필요한 세전 연봉"
           headlineValue={r.annualSalary}
           headlineSub={`월 ${won(r.actual.monthlyGross)}원 · 실수령 ${won(r.actual.monthlyNet)}원`}
@@ -123,6 +126,7 @@ export default function NetSalaryPage({ params }: { params: { man: string } }) {
             </>
           }
         />
+
 
         <AnswerSection title="계산 조건">
           <Assumptions items={[
@@ -156,9 +160,9 @@ export default function NetSalaryPage({ params }: { params: { man: string } }) {
                       {d.dependents}명
                       {d.dependents === ASSUMPTION.dependents && <span className={s.badge}>기준</span>}
                     </th>
-                    <td className="num">{won(d.r.annualSalary)}원</td>
-                    <td className="num">{won(d.r.actual.monthlyGross)}원</td>
-                    <td className={`num ${diff < 0 ? s.down : ''}`}>
+                    <td data-label="필요 연봉" className="num">{won(d.r.annualSalary)}원</td>
+                    <td data-label="월 급여" className="num">{won(d.r.actual.monthlyGross)}원</td>
+                    <td data-label="1명 기준 대비" className={`num ${diff < 0 ? s.down : ''}`}>
                       {diff === 0 ? '—' : `${diff > 0 ? '+' : '−'}${won(Math.abs(diff))}원`}
                     </td>
                   </tr>

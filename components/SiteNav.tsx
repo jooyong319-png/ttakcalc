@@ -1,3 +1,4 @@
+import { CalcIcon } from '@/components/CalcIcon';
 import { CATEGORIES } from '@/lib/catalog';
 import { ThemeToggle } from './ThemeToggle';
 import s from './SiteNav.module.css';
@@ -21,7 +22,7 @@ export function SiteNav() {
           {CATEGORIES.map(c => (
             <div key={c.slug} className={`${s.item} ${s[c.tone]}`}>
               <a href={`/c/${c.slug}`} className={s.tab}>
-                <span className={s.tabIcon} aria-hidden="true">{c.icon}</span>
+                <span className={s.tabIcon} aria-hidden="true"><CalcIcon icon={c.icon} /></span>
                 {c.name}
               </a>
 
@@ -30,7 +31,7 @@ export function SiteNav() {
               <div className={s.panel}>
                 <div className={`${s.panelInner} ${c.calcs.length > 6 ? s.panelWide : ''}`}>
                   <a href={`/c/${c.slug}`} className={s.panelHead}>
-                    <span className={s.panelIcon} aria-hidden="true">{c.icon}</span>
+                    <span className={s.panelIcon} aria-hidden="true"><CalcIcon icon={c.icon} /></span>
                     <span>
                       <strong>{c.name} 계산기 {c.calcs.length}개</strong>
                       <span className={s.panelTagline}>{c.tagline}</span>
@@ -40,7 +41,7 @@ export function SiteNav() {
                     {c.calcs.map(x => (
                       <li key={x.href}>
                         <a href={x.href} className={s.panelLink}>
-                          <span className={s.linkIcon} aria-hidden="true">{x.icon}</span>
+                          <span className={s.linkIcon} aria-hidden="true"><CalcIcon icon={x.icon} /></span>
                           <span>
                             <strong className={s.linkName}>{x.name}</strong>
                             <span className={s.linkDesc}>{x.desc}</span>

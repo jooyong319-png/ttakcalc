@@ -72,7 +72,7 @@ export function RouteIndex({
       </header>
 
       <div className={s.tableWrap}>
-        <table className={s.table}>
+        <table className={s.table} data-responsive-table="">
           <caption className={s.caption}>{caption}</caption>
           <thead>
             <tr>
@@ -87,7 +87,7 @@ export function RouteIndex({
                   <a href={row.href} className={s.link}>{row.label}</a>
                 </th>
                 {row.cells.map((cell, i) => (
-                  <td
+                  <td data-label={columns[i]?.label}
                     key={i}
                     className={
                       `${columns[i]?.numeric ? 'num' : ''} ${columns[i]?.minus ? s.minus : ''}`.trim()

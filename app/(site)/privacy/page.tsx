@@ -49,7 +49,7 @@ export default function PrivacyPage() {
             수집합니다.
           </p>
           <div className={s.tableWrap} tabIndex={0} role="region" aria-label="수집하는 개인정보 항목">
-            <table className={s.table}>
+            <table data-responsive-table="" className={s.table}>
               <thead>
                 <tr>
                   <th scope="col">수집 항목</th>
@@ -59,42 +59,42 @@ export default function PrivacyPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>방문한 페이지 주소, 방문 일시, 체류 시간, 유입 경로</td>
-                  <td>Google Analytics 4 (쿠키)</td>
-                  <td>어떤 계산기가 실제로 쓰이는지 파악해 개선 우선순위를 정하기 위해</td>
+                  <td data-label="수집 항목">방문한 페이지 주소, 방문 일시, 체류 시간, 유입 경로</td>
+                  <td data-label="수집 방법">Google Analytics 4 (쿠키)</td>
+                  <td data-label="이용 목적">어떤 계산기가 실제로 쓰이는지 파악해 개선 우선순위를 정하기 위해</td>
                 </tr>
                 <tr>
-                  <td>
+                  <td data-label="수집 항목">
                     계산기에서 계산이 실행되었다는 사실과 그 계산기의 이름
                     {' '}(예: &ldquo;연봉 실수령액 계산기에서 계산함&rdquo;)
                   </td>
-                  <td>Google Analytics 4 (쿠키)</td>
-                  <td>
+                  <td data-label="수집 방법">Google Analytics 4 (쿠키)</td>
+                  <td data-label="이용 목적">
                     열어만 보고 나간 계산기와 실제로 쓰인 계산기를 구분하기 위해.
                     {' '}<strong>입력하신 금액은 수집하지 않습니다</strong> — 연봉·재산·대출금 등은
                     전송되지 않으며, 계산은 전부 이용자의 기기 안에서만 이루어집니다.
                   </td>
                 </tr>
                 <tr>
-                  <td>기기 종류, 운영체제, 브라우저, 화면 크기, 대략적인 지역(국가·도시 수준)</td>
-                  <td>Google Analytics 4 (쿠키)</td>
-                  <td>화면이 깨지는 환경을 찾고 대응하기 위해</td>
+                  <td data-label="수집 항목">기기 종류, 운영체제, 브라우저, 화면 크기, 대략적인 지역(국가·도시 수준)</td>
+                  <td data-label="수집 방법">Google Analytics 4 (쿠키)</td>
+                  <td data-label="이용 목적">화면이 깨지는 환경을 찾고 대응하기 위해</td>
                 </tr>
                 <tr>
-                  <td>IP 주소</td>
-                  <td>서비스 접속 시 자동 생성</td>
-                  <td>
+                  <td data-label="수집 항목">IP 주소</td>
+                  <td data-label="수집 방법">서비스 접속 시 자동 생성</td>
+                  <td data-label="이용 목적">
                     Google Analytics 4는 지역 추정에만 사용한 뒤 IP를 저장하지 않습니다. 호스팅
                     사업자는 보안·장애 대응을 위해 접속 기록을 일시적으로 보관합니다.
                   </td>
                 </tr>
                 <tr>
-                  <td>
+                  <td data-label="수집 항목">
                     광고 쿠키 및 광고 식별자, 방문한 페이지, 기기·브라우저 정보, IP 주소에 기반한
                     대략적인 지역
                   </td>
-                  <td>Google AdSense (쿠키 및 유사 기술)</td>
-                  <td>
+                  <td data-label="수집 방법">Google AdSense (쿠키 및 유사 기술)</td>
+                  <td data-label="이용 목적">
                     광고 게재와 광고 성과 측정, 부정 클릭 방지, 이용자의 관심사에 맞춘 광고 제공을
                     위해. <strong>계산기에 입력하신 금액은 광고에도 전달되지 않습니다.</strong>
                   </td>
@@ -143,7 +143,7 @@ export default function PrivacyPage() {
             국외에 있어 정보가 국외로 이전됩니다.
           </p>
           <div className={s.tableWrap} tabIndex={0} role="region" aria-label="개인정보 처리 위탁 현황">
-            <table className={s.table}>
+            <table data-responsive-table="" className={s.table}>
               <thead>
                 <tr>
                   <th scope="col">수탁자</th>
@@ -153,25 +153,25 @@ export default function PrivacyPage() {
               </thead>
               <tbody>
                 <tr>
-                  <td>Google LLC</td>
-                  <td>웹사이트 이용 통계 분석 (Google Analytics 4)</td>
-                  <td>
+                  <td data-label="수탁자">Google LLC</td>
+                  <td data-label="위탁 업무">웹사이트 이용 통계 분석 (Google Analytics 4)</td>
+                  <td data-label="이전 국가 · 항목 · 시점">
                     미국 · 위 2항의 자동 수집 항목 · 이용자가 사이트에 접속하는 시점에 네트워크를
                     통해 전송
                   </td>
                 </tr>
                 <tr>
-                  <td>Google LLC</td>
-                  <td>광고 게재 및 광고 성과 측정 (Google AdSense)</td>
-                  <td>
+                  <td data-label="수탁자">Google LLC</td>
+                  <td data-label="위탁 업무">광고 게재 및 광고 성과 측정 (Google AdSense)</td>
+                  <td data-label="이전 국가 · 항목 · 시점">
                     미국 · 위 2항의 광고 관련 자동 수집 항목 · 이용자가 사이트에 접속하는 시점에
                     네트워크를 통해 전송
                   </td>
                 </tr>
                 <tr>
-                  <td>Vercel Inc.</td>
-                  <td>웹사이트 호스팅 및 콘텐츠 전송</td>
-                  <td>미국 등 · IP 주소를 포함한 접속 기록 · 접속 시점에 자동 생성</td>
+                  <td data-label="수탁자">Vercel Inc.</td>
+                  <td data-label="위탁 업무">웹사이트 호스팅 및 콘텐츠 전송</td>
+                  <td data-label="이전 국가 · 항목 · 시점">미국 등 · IP 주소를 포함한 접속 기록 · 접속 시점에 자동 생성</td>
                 </tr>
               </tbody>
             </table>

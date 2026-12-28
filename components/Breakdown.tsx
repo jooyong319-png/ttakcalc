@@ -28,7 +28,7 @@ export interface Row {
 export function Breakdown({
   headlineLabel, headlineValue, headlineUnit = '원', headlineSub,
   caption = '계산 근거 — 왜 이 금액인지',
-  rows, footer,
+  rows, footer, action, stickySummary = false,
 }: {
   headlineLabel: string;
   headlineValue: number | string;
@@ -37,20 +37,56 @@ export function Breakdown({
   caption?: string;
   rows: Row[];
   footer?: ReactNode;
+  action?: ReactNode;
+  stickySummary?: boolean;
 }) {
   useCalculateEvent(headlineValue, rows);
 
+  const headline = useRef<HTMLDivElement>(null);
+  const summary = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!stickySummary) return;
+    const target = headline.current;
+    const button = summary.current;
+    if (!target || !button) return;
+    const update = () => {
+      button.hidden = target.getBoundingClientRect().top < window.innerHeight;
+    };
+    update();
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [stickySummary]);
+
+  const amount = typeof headlineValue === 'number' ? fmt(headlineValue) : headlineValue;
   return (
-    <section className={styles.result} aria-live="polite">
-      <div className={styles.headline}>
+    <section className={styles.result}>
+      {stickySummary && (
+        <button type="button" ref={summary} hidden className={styles.summary}
+          onClick={() => {
+            headline.current?.focus({ preventScroll: true });
+            headline.current?.scrollIntoView({ block: 'start' });
+          }}>
+          {headlineLabel}
+          <strong className="num">{amount}{headlineUnit} ↓</strong>
+        </button>
+      )}
+      <div ref={headline} tabIndex={stickySummary ? -1 : undefined} className={styles.headline} aria-live="polite">
         <span className={styles.headlineLabel}>{headlineLabel}</span>
         <strong className={`${styles.headlineNum} num`}>
-          {typeof headlineValue === 'number' ? fmt(headlineValue) : headlineValue}
+          {amount}
           <em>{headlineUnit}</em>
         </strong>
         {headlineSub && <span className={styles.headlineSub}>{headlineSub}</span>}
       </div>
 
+      {action}
       <table className={styles.table}>
         <caption className={styles.caption}>{caption}</caption>
         <tbody>

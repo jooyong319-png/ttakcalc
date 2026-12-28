@@ -155,9 +155,9 @@ export default function GiftTaxPage({ params }: { params: { man: string } }) {
                     {c.label}
                     {c.key === RELATION && <span className={s.badge}>기준</span>}
                   </th>
-                  <td className="num">{won(c.r.deduction)}원</td>
-                  <td className="num">{won(c.r.taxBase)}원</td>
-                  <td className="num">{won(c.r.finalTax)}원</td>
+                  <td data-label="공제" className="num">{won(c.r.deduction)}원</td>
+                  <td data-label="과세표준" className="num">{won(c.r.taxBase)}원</td>
+                  <td data-label="증여세" className="num">{won(c.r.finalTax)}원</td>
                 </tr>
               ))}
             </tbody>

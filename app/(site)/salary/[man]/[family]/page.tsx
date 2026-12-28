@@ -182,11 +182,11 @@ export default function SalaryFamilyPage(
                     {f.n === 1 && <span className={s.note}>기본</span>}
                     {f.n === family && <span className={s.badge}>이 페이지</span>}
                   </th>
-                  <td className="num">{won(f.r.monthlyNet)}원</td>
-                  <td className={`num ${f.n === 1 ? s.same : s.plus}`}>
+                  <td data-label="월 실수령액" className="num">{won(f.r.monthlyNet)}원</td>
+                  <td data-label="본인 1인 대비" className={`num ${f.n === 1 ? s.same : s.plus}`}>
                     {f.n === 1 ? '—' : `+${won(f.r.monthlyNet - base.monthlyNet)}원`}
                   </td>
-                  <td className="num">{(f.r.deductionRate * 100).toFixed(1)}%</td>
+                  <td data-label="공제율" className="num">{(f.r.deductionRate * 100).toFixed(1)}%</td>
                 </tr>
               ))}
             </tbody>

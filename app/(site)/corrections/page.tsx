@@ -67,7 +67,7 @@ export default function CorrectionsPage() {
                   <dd>
                     <div className={s.tableWrap} tabIndex={0} role="region"
                       aria-label={`${c.title} — 정정 전후 비교`}>
-                      <table className={s.table}>
+                      <table data-responsive-table="" className={s.table}>
                         <thead>
                           <tr>
                             <th scope="col">조건</th>
@@ -79,8 +79,8 @@ export default function CorrectionsPage() {
                           {c.examples.map(e => (
                             <tr key={e.label}>
                               <th scope="row">{e.label}</th>
-                              <td className={`num ${s.before}`}>{e.before}</td>
-                              <td className="num">{e.after}</td>
+                              <td data-label="틀렸던 값" className={`num ${s.before}`}>{e.before}</td>
+                              <td data-label="고친 값" className="num">{e.after}</td>
                             </tr>
                           ))}
                         </tbody>

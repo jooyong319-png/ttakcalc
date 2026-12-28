@@ -155,9 +155,9 @@ export default function AcquisitionTaxPage({ params }: { params: { man: string }
               {cases.map(c => (
                 <tr key={c.key}>
                   <th scope="row">{c.label}</th>
-                  <td className="num">{won(c.r.acquisitionTax)}원</td>
-                  <td className="num">{won(c.r.total)}원</td>
-                  <td className="num">{pct(c.r.effectiveRate, 2)}</td>
+                  <td data-label="취득세" className="num">{won(c.r.acquisitionTax)}원</td>
+                  <td data-label="총 납부액" className="num">{won(c.r.total)}원</td>
+                  <td data-label="실효세율" className="num">{pct(c.r.effectiveRate, 2)}</td>
                 </tr>
               ))}
             </tbody>

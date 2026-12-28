@@ -164,9 +164,9 @@ export default function DividendTaxPage({ params }: { params: { man: string } })
             {byJob.map(({ job, r: rr }) => (
               <tr key={job}>
                 <th scope="row">{job === 0 ? '없음 (배당만)' : `${won(job)}원`}</th>
-                <td className="num">{won(rr.totalTax)}원</td>
-                <td className="num">{won(rr.netDividend)}원</td>
-                <td className="num">{pct(rr.effectiveRate, 2)}</td>
+                <td data-label="총 세금" className="num">{won(rr.totalTax)}원</td>
+                <td data-label="세후 배당" className="num">{won(rr.netDividend)}원</td>
+                <td data-label="실효세율" className="num">{pct(rr.effectiveRate, 2)}</td>
               </tr>
             ))}
           </tbody>
@@ -195,13 +195,13 @@ export default function DividendTaxPage({ params }: { params: { man: string } })
           <tbody>
             <tr>
               <th scope="row">해외 주식·ETF</th>
-              <td className="num">{won(r.totalTax)}원</td>
-              <td className="num">{won(r.netDividend)}원</td>
+              <td data-label="총 세금" className="num">{won(r.totalTax)}원</td>
+              <td data-label="세후 배당" className="num">{won(r.netDividend)}원</td>
             </tr>
             <tr>
               <th scope="row">국내 상장주식</th>
-              <td className="num">{won(home.totalTax)}원</td>
-              <td className="num">{won(home.netDividend)}원</td>
+              <td data-label="총 세금" className="num">{won(home.totalTax)}원</td>
+              <td data-label="세후 배당" className="num">{won(home.netDividend)}원</td>
             </tr>
           </tbody>
         </AnswerTable>

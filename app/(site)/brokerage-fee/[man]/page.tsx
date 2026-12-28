@@ -137,15 +137,15 @@ export default function BrokerageFeePage({ params }: { params: { man: string } }
             <tbody>
               <tr>
                 <th scope="row">매매·교환</th>
-                <td className="num">{pct(sale.tier.rate, 1)}</td>
-                <td className="num">{won(sale.fee)}원</td>
-                <td className="num">{won(sale.total)}원</td>
+                <td data-label="상한요율" className="num">{pct(sale.tier.rate, 1)}</td>
+                <td data-label="중개보수" className="num">{won(sale.fee)}원</td>
+                <td data-label="부가세 포함" className="num">{won(sale.total)}원</td>
               </tr>
               <tr>
                 <th scope="row">임대차(전세·월세 환산)</th>
-                <td className="num">{pct(lease.tier.rate, 1)}</td>
-                <td className="num">{won(lease.fee)}원</td>
-                <td className="num">{won(lease.total)}원</td>
+                <td data-label="상한요율" className="num">{pct(lease.tier.rate, 1)}</td>
+                <td data-label="중개보수" className="num">{won(lease.fee)}원</td>
+                <td data-label="부가세 포함" className="num">{won(lease.total)}원</td>
               </tr>
             </tbody>
           </AnswerTable>

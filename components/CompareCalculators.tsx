@@ -2,6 +2,7 @@
 import { useState, useMemo } from 'react';
 import { calcReverseSalary, calcEmployerCost, calcEmploymentCompare } from '@/lib/calc/compare';
 import { getRates } from '@/lib/rates';
+import { SalaryCompare } from '@/components/SalaryCompare';
 import { Breakdown, InputCard, Field, calcStyles as s } from './Breakdown';
 import { AmountInput } from './AmountInput';
 
@@ -59,6 +60,9 @@ export function ReverseSalaryCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        action={<SalaryCompare year={year} target={r.annualSalary} net={r.actual.monthlyNet}
+        dependents={dependents} childrenUnder20={childrenUnder20} monthlyNonTaxable={monthlyNonTaxable} />}
+        stickySummary
         headlineLabel="필요한 세전 연봉"
         headlineValue={r.annualSalary}
         headlineSub={`월 ${fmt(r.actual.monthlyGross)}원 · 공제율 ${(r.actual.deductionRate * 100).toFixed(1)}%`}

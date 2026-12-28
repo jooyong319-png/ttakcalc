@@ -341,6 +341,7 @@ export function TransferTaxCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel="양도소득세 + 지방소득세"
         headlineValue={r.total}
         headlineSub={

@@ -140,8 +140,8 @@ export default function AnnualLeavePage({ params }: { params: { years: string } 
                     {v.years}년
                     {v.years === y && <span className={s.badge}>기준</span>}
                   </th>
-                  <td className="num">{v.days}일</td>
-                  <td className="num">
+                  <td data-label="연차" className="num">{v.days}일</td>
+                  <td data-label="기본 대비" className="num">
                     {v.days > a.baseDays ? `+${v.days - a.baseDays}일` : '—'}
                   </td>
                 </tr>

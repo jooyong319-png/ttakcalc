@@ -166,6 +166,7 @@ export function LoanCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel={method === 'equal-payment' ? '매월 상환액' : '첫 달 상환액'}
         headlineValue={r.firstPayment}
         headlineSub={`총 이자 ${r.totalInterest.toLocaleString()}원 · 총 상환 ${r.totalPayment.toLocaleString()}원`}

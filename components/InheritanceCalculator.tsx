@@ -137,6 +137,7 @@ export function InheritanceCalc({ year }: { year: string }) {
       </InputCard>
 
       <Breakdown
+        stickySummary
         headlineLabel="납부할 상속세"
         headlineValue={r.finalTax}
         headlineSub={
