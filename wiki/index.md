@@ -1,5 +1,7 @@
 # index — 딱칼크 위키 페이지 카탈로그
 
+2027-01-01 급여·보험·주휴·구직급여 [운영 배포](https://ttakcalc.com/changes) · [0a0eb24](https://github.com/jooyong319-png/ttakcalc/commit/0a0eb2450d65afd33b1bff3f1e458d35ab4a7e47) · [[rates-log]] 운영 20건 확인.
+
 2026-12-07 UX/UI 운영 배포 완료: 코드 `fec39b5`. 검증 범위와 증거는 [[ux-ui-2026-12]] 참고.
 
 - [[ux-ui-2026-12]] — 데스크톱·모바일 UX/UI 진단·개선 이력 및 운영 배포 검증 결과

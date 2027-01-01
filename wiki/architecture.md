@@ -87,7 +87,7 @@ CSS로 숨기는 건 더 나쁘다: **숨겨진 링크가 위젯에 담겨 여�
 ```
 data/rates.json  (연도별 요율·세율·한도 + source + verifiedAt)
         │
-        ├─> lib/rates.ts        연도별 로더. 없는 연도는 throw(조용히 틀린 계산 금지)
+        ├─> lib/rates.ts        연도별 로더. 급여 전용 연도(scope=payroll)는 getPayrollRates·latestPayrollYear·payrollYears로만 접근한다. getRates·latestYear·availableYears는 전체 제도 연도만 사용한다. 없는 연도는 throw(조용히 틀린 계산 금지)
         │        │
         │        ├─> lib/calc/*.ts   순수 함수 14개 파일. 요율을 절대 하드코딩하지 않는다
         │        │        ├─> components/*Calculators.tsx  (클라이언트, 실시간 재계산)
