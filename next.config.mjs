@@ -30,6 +30,11 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // 틱탁의 Google Play 심사 영상은 링크로 열 수 있고 검색 색인에서는 제외한다.
+        source: '/ddik-alarm/review/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         // ⚠️ 경로에서 /embed/ 를 빼 두는 이유 — 한 응답에 CSP 헤더가 두 번 붙으면
         // 브라우저는 **둘 다** 만족시키려 하므로 더 좁은 'self'가 이긴다. 아래에서
         // /embed/* 에 frame-ancestors * 를 줘도 여기 규칙이 같이 붙으면 무효가 된다.
