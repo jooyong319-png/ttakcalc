@@ -16,6 +16,7 @@
 app/
 ├── (site)/     사이트 전체. 헤더 네비 + 푸터 + 분석 스크립트
 ├── (embed)/    임베드 전용. 계산기 하나 + 출처 한 줄. 13.9KB
+├── ddik-alarm/privacy/  틱! 타이머의 Google Play용 방침. 독립 HTML을 빌드 시 정적으로 제공
 ├── sitemap.ts  robots.ts  manifest.ts  아이콘  globals.css   ← 그룹 밖(URL 무관 특수 파일)
 ```
 
@@ -38,6 +39,8 @@ CSS로 숨기는 건 더 나쁘다: **숨겨진 링크가 위젯에 담겨 여�
 /calendar                  세금 달력 — 법정 기한. "지금 챙길 것"만 클라이언트에서 센다
 /blog  /blog/[slug]        블로그 — content/blog/*.md. 숫자는 토큰으로 데이터에서 온다
 /about /terms /privacy     운영 주체·약관·방침
+/ddik-alarm/privacy        틱! 타이머 전용 방침. 광고·분석 없이 공개, noindex. 앱 방침 변경 시
+                           ddik-alarm/play-store/privacy/index.html을 이 경로의 policy.html에 반영
 /embed                     임베드 안내(코드 생성기). (site) 그룹
 /embed/[calc]              임베드 본체 8종. (embed) 그룹, noindex, frame-ancestors *
 ```
