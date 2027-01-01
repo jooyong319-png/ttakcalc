@@ -1,7 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { calcReverseSalary, calcEmployerCost, calcEmploymentCompare } from '@/lib/calc/compare';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { SalaryCompare } from '@/components/SalaryCompare';
 import { Breakdown, InputCard, Field, calcStyles as s } from './Breakdown';
 import { AmountInput } from './AmountInput';
@@ -14,7 +14,7 @@ const toRows = (steps: { label: string; value: number | string; basis?: string; 
 
 /* ─────────────── 역산: 실수령액 → 연봉 ─────────────── */
 export function ReverseSalaryCalc({ year }: { year: string }) {
-  const nonTaxableMax = getRates(year).nonTaxable.mealAllowanceMonthlyMax;
+  const nonTaxableMax = getPayrollRates(year).nonTaxable.mealAllowanceMonthlyMax;
   const [targetNet, setTargetNet] = useState(3_000_000);
   const [dependents, setDependents] = useState(1);
   const [childrenUnder20, setChildren] = useState(0);
@@ -81,7 +81,7 @@ export function ReverseSalaryCalc({ year }: { year: string }) {
 
 /* ─────────────── 4대보험 사업주 부담 ─────────────── */
 export function EmployerCostCalc({ year }: { year: string }) {
-  const rates = getRates(year);
+  const rates = getPayrollRates(year);
   const tiers = rates.employer.employmentStability;
   const [monthlySalary, setSalary] = useState(3_000_000);
   const [monthlyNonTaxable, setNonTaxable] = useState(rates.nonTaxable.mealAllowanceMonthlyMax);
@@ -153,7 +153,7 @@ export function EmployerCostCalc({ year }: { year: string }) {
 
 /* ─────────────── 정규직 vs 프리랜서 ─────────────── */
 export function EmploymentCompareCalc({ year }: { year: string }) {
-  const nonTaxableMax = getRates(year).nonTaxable.mealAllowanceMonthlyMax;
+  const nonTaxableMax = getPayrollRates(year).nonTaxable.mealAllowanceMonthlyMax;
   const [amount, setAmount] = useState(3_000_000);
   const [monthlyNonTaxable, setNonTaxable] = useState(nonTaxableMax);
   const r = useMemo(

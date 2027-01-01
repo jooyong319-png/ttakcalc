@@ -12,7 +12,7 @@ import {
   breadcrumbLd, categoryHrefByName, latestVerifiedAt, ldJson, DATASET_DESCRIPTION_MIN,
 } from '../lib/jsonLd';
 import { CATEGORIES } from '../lib/catalog';
-import { getRates, latestYear } from '../lib/rates';
+import { getRates, latestYear, getPayrollRates, latestPayrollYear } from '../lib/rates';
 
 // 소스를 읽을 땐 반드시 이걸 쓴다.
 // Windows 에서 새로 클론하면 core.autocrlf 가 작업 사본을 CRLF 로 만든다. 그러면
@@ -97,6 +97,7 @@ test('구조화데이터 — 대조일은 데이터 어디에 있든 가장 최�
     }
   };
   walk(rates);
+  walk(getPayrollRates(latestPayrollYear()));
   const deepest = nested.slice().sort().pop();
   assert.equal(latestVerifiedAt(), deepest, '중첩된 verifiedAt을 놓치고 있다');
 });

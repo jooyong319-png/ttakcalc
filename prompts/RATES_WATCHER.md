@@ -20,8 +20,7 @@
    요율은 원문 대조 후 사람이 반영한다. 식대 비과세 30만원 사고(없는 개정을 지어냄)가 그 이유다.
 3. **`verifiedAt` 날짜만 올리지 않는다.** 확인 안 한 값을 확인한 것처럼 보이게 만드는 것이
    가장 나쁜 오류다. 날짜는 원문을 대조한 사람이 올린다.
-4. **2027년 연도 블록을 만들지 않는다.** 일부만 확정된 상태에서 블록을 만들면 미확정 섹션이
-   2026 값으로 "2027년 기준"이라 표시된다(`wiki/rates-log.md` 2026-08-12 참고).
+4. 2027년은 scope가 payroll인 급여 전용 블록이다. 일반 세제와 연금 수령액은 2026년 블록을 사용한다. 누락으로 오인하거나 값을 복사하지 않는다.
 
 ## 절차
 
@@ -54,7 +53,7 @@ git config user.name "Rates Watcher Claude"
    (해가 바뀌면 새 일정으로 갱신)
 2. 직전 회의 결과를 한국은행 **통화정책방향 보도자료**(bok.or.kr)로 확인한다
 3. `data/rates.json`의 `rentConversion.bokBaseRate` / `bokBaseRateAsOf`와 비교한다
-   (3개 연도 블록 모두 같은 값이어야 한다 — 연도별 값이 아니라 "현재 금리"다)
+   (rentConversion이 있는 연도 블록만 같은 값이어야 한다 — 연도별 값이 아니라 "현재 금리"다)
 
 ### 4. 기준금리가 다르면 — 이 루틴이 직접 고치는 유일한 경우
 
@@ -62,7 +61,7 @@ git config user.name "Rates Watcher Claude"
 
 ```bash
 cd $D
-# 모든 연도 블록의 bokBaseRate·bokBaseRateAsOf를 새 값으로
+# rentConversion이 있는 연도 블록의 bokBaseRate·bokBaseRateAsOf를 새 값으로
 # test/calc.test.ts의 "전월세 전환율 — 1억을 월세로" 기대값과 주석도 함께 (새 금리 + 2%)
 npm run typecheck && npm test
 ```
@@ -116,7 +115,7 @@ git push origin main
 
 - 기준금리 외의 `data/rates.json` 수정 — 보고만 한다
 - `verifiedAt` 날짜만 올리기 — 원문 대조 없이 날짜를 바꾸면 확인한 척이 된다
-- 2027 연도 블록 생성 — 전부 확정된 뒤 사람이 만든다
+- 2027 급여 전용 블록을 일반 연도 블록으로 확장 — 전부 확정된 뒤 사람이 만든다
 - 블로그·요약 사이트를 "확정" 근거로 쓰기 — "보도됨"까지만
 - 블로그 글 쓰기, 계산 로직 수정 — 이 루틴의 관할이 아니다
 - 테스트 실패 상태로 커밋

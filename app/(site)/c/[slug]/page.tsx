@@ -2,7 +2,8 @@ import { CalcIcon } from '@/components/CalcIcon';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, categoryBySlug } from '@/lib/catalog';
-import { getRates, latestYear } from '@/lib/rates';
+import { latestVerifiedAt } from '@/lib/jsonLd';
+
 import s from './category.module.css';
 
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const c = categoryBySlug(params.slug);
   if (!c) notFound();
-  const rates = getRates(latestYear());
+
   const others = CATEGORIES.filter(x => x.slug !== c.slug);
 
   return (
@@ -31,7 +32,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       <header className={s.head}>
         <p className={s.eyebrow}>
           <a href="/" className={s.home}>딱칼크</a>
-          <span aria-hidden="true"> · </span>{rates.label} 기준
+          <span aria-hidden="true"> · </span>적용 연도는 계산기별 표시
         </p>
         <h1 className={s.title}>
           <span className={s.icon} aria-hidden="true"><CalcIcon icon={c.icon} /></span>
@@ -73,7 +74,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       <p className={s.outro}>
         요율·세율은 공식 고시를 대조해 관리합니다. 무엇이 언제 바뀌었는지는{' '}
         <a href="/changes">제도 변화</a>에 기록해 두었습니다.
-        {' '}최종 확인 {rates.verifiedAt}.
+        {' '}최종 확인 {latestVerifiedAt()}.
       </p>
     </div>
   );

@@ -8,7 +8,7 @@ import { calcSalary } from './calc/salary';
 import { calcReverseSalary } from './calc/compare';
 import { calcAcquisitionTax } from './calc/property';
 import { calcCarTax, calcPropertyTax } from './calc/localTax';
-import { getRates, latestYear } from './rates';
+import { getPayrollRates, latestPayrollYear, latestYear } from './rates';
 import { won, manLabel, manToWon } from './format';
 import type { Tone } from './catalog';
 
@@ -22,8 +22,8 @@ export interface QuickAnswer {
 }
 
 export function quickAnswers(): QuickAnswer[] {
-  const year = latestYear();
-  const rates = getRates(year);
+  const year = latestPayrollYear();
+  const rates = getPayrollRates(year);
   const nonTaxable = rates.nonTaxable.mealAllowanceMonthlyMax;
 
   const salaryAt = (man: number) =>
@@ -57,7 +57,7 @@ export function quickAnswers(): QuickAnswer[] {
   });
 
   const acq = calcAcquisitionTax({
-    year, price: 500_000_000, areaSqm: 84, houseCount: 1, regulated: false,
+    year: latestYear(), price: 500_000_000, areaSqm: 84, houseCount: 1, regulated: false,
   });
   out.push({
     question: '5억 주택 취득세는?',
@@ -68,7 +68,7 @@ export function quickAnswers(): QuickAnswer[] {
   });
 
   const prop = calcPropertyTax({
-    year, publicPrice: 400_000_000, oneHouse: true, urbanArea: true,
+    year: latestYear(), publicPrice: 400_000_000, oneHouse: true, urbanArea: true,
   });
   out.push({
     question: '공시가격 4억 재산세는?',
@@ -78,7 +78,7 @@ export function quickAnswers(): QuickAnswer[] {
     tone: 'c2',
   });
 
-  const car = calcCarTax({ year, cc: 2000, ageYears: 3, business: false });
+  const car = calcCarTax({ year: latestYear(), cc: 2000, ageYears: 3, business: false });
   out.push({
     question: '2,000cc 자동차세는?',
     answer: `연 ${won(car.total)}원`,

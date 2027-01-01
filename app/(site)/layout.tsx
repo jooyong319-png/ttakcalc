@@ -118,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               달라질 수 있고, 연말정산으로 정산됩니다.
             </p>
             <p>* 요율·세율은 공식 고시를 대조해 관리하며, 변경 이력은 제도 변화 페이지에 남깁니다.</p>
-            <p className="num" style={{ marginTop: '0.9rem' }}>© 2026 TTAKCALC</p>
+            <p className="num" style={{ marginTop: '0.9rem' }}>© 2026–2027 TTAKCALC</p>
           </div>
         </footer>
       </body>

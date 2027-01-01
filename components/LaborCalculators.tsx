@@ -1,5 +1,6 @@
 'use client';
 import { useState, useMemo } from 'react';
+import { payrollYears } from '@/lib/rates';
 import { calcSeverance, calcFreelancer, calcUnemployment, calcHolidayPay } from '@/lib/calc/labor';
 import { Breakdown, InputCard, Field, calcStyles as s } from './Breakdown';
 import { AmountInput } from './AmountInput';
@@ -111,7 +112,8 @@ export function FreelancerCalc({ year }: { year: string }) {
 }
 
 /* ─────────────── 실업급여 ─────────────── */
-export function UnemploymentCalc({ year }: { year: string }) {
+export function UnemploymentCalc({ year: initialYear }: { year: string }) {
+  const [year, setYear] = useState(initialYear);
   const [monthlySalary, setMonthlySalary] = useState(3_000_000);
   const [insuredYears, setInsuredYears] = useState(3);
   const [age50, setAge50] = useState(false);
@@ -120,6 +122,11 @@ export function UnemploymentCalc({ year }: { year: string }) {
   return (
     <>
       <InputCard>
+        <Field label="이직 연도" hint="신청일이 아닌 퇴직일 기준">
+          <select aria-label="이직 연도" className={s.input} value={year} onChange={e => setYear(e.target.value)}>
+            {payrollYears().map(y => <option key={y} value={y}>{y}년</option>)}
+          </select>
+        </Field>
         <Field label="퇴직 전 3개월 월평균 임금 (세전)">
           <AmountInput value={monthlySalary} onChange={setMonthlySalary} unit="원" step={100000} />
         </Field>
@@ -155,7 +162,7 @@ export function UnemploymentCalc({ year }: { year: string }) {
           label: st.label, value: st.value, basis: st.basis,
           tone: st.label === '총 예상 수령액' ? 'result' as const : undefined,
         }))}
-        footer={<span>실제 수급 자격·금액은 고용센터 판단에 따릅니다 · 최종 확인 {r.verifiedAt}</span>}
+        footer={<span>{year}년 이직 · 1일 8시간 기준 추정액 · 실제 수급 자격·금액은 고용센터 판단에 따릅니다 · 최종 확인 {r.verifiedAt}</span>}
       />
     </>
   );

@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import { CalcPage } from '@/components/CalcPage';
 import { SalaryCalculator } from '@/components/SalaryCalculator';
-import { availableYears, latestYear, getRates } from '@/lib/rates';
+import { payrollYears, latestPayrollYear, getPayrollRates } from '@/lib/rates';
 
 export const metadata: Metadata = {
-  title: `${latestYear()}년 연봉 실수령액 계산기`,
+  title: `${latestPayrollYear()}년 연봉 실수령액 계산기`,
   description:
     '연봉을 넣으면 4대보험·소득세를 각각 얼마씩 떼는지 근거까지 보여드립니다. 연도별 요율을 그대로 보관해 과거 기준으로도 계산할 수 있어요.',
   alternates: { canonical: 'https://ttakcalc.com/calc/salary' },
 };
 
 export default function SalaryPage() {
-  const years = availableYears();
-  const year = latestYear();
-  const rates = getRates(year);
+  const years = payrollYears();
+  const year = latestPayrollYear();
+  const rates = getPayrollRates(year);
 
   // 계산기 페이지의 FAQ는 화면에 실제로 렌더되는 것과 1:1로 일치시켜야 리치 결과 자격이 유지된다.
   const faqs = [

@@ -1,6 +1,6 @@
 // 급여·노동 계산 — 퇴직금 / 프리랜서 3.3% / 실업급여 / 주휴수당.
 // 전부 순수 함수이고 요율은 lib/rates에서만 온다(하드코딩 금지).
-import { getRates } from '../rates';
+import { getRates, getPayrollRates } from '../rates';
 
 /** 계산 한 단계. tone은 화면 강조용 — 라벨 문자열로 추측하지 않고 계산 쪽에서 명시한다. */
 export interface Step {
@@ -92,7 +92,7 @@ export interface FreelancerResult {
 
 /** mode='gross': 계약금액에서 세금을 뺀 실수령 / mode='net': 원하는 실수령액에서 계약금액 역산 */
 export function calcFreelancer(amount: number, year: string, mode: 'gross' | 'net' = 'gross'): FreelancerResult {
-  const r = getRates(year);
+  const r = getPayrollRates(year);
   const f = r.freelancer;
   const rate = f.incomeTaxRate + f.localTaxRate;
 
@@ -135,7 +135,7 @@ export interface UnemploymentResult {
 export function calcUnemployment(
   monthlySalary: number, year: string, insuredYears: number, age50OrOver: boolean,
 ): UnemploymentResult {
-  const r = getRates(year);
+  const r = getPayrollRates(year);
   const u = r.unemployment;
 
   const dailyWage = (monthlySalary * 3) / (365 / 4);
@@ -152,7 +152,8 @@ export function calcUnemployment(
   let cappedBy: 'max' | 'min' | null = null;
   if (raw > effectiveMax) { dailyBenefit = effectiveMax; cappedBy = 'max'; }
   else if (raw < lower) { dailyBenefit = lower; cappedBy = 'min'; }
-  dailyBenefit = won(dailyBenefit);
+  // 일액은 10원 단위 절사 시 법정 하한보다 작아질 수 있다.
+  dailyBenefit = Math.floor(dailyBenefit);
 
   const tier = u.durationDays.tiers.find(t => t.underYears === null || insuredYears < t.underYears)
     ?? u.durationDays.tiers[u.durationDays.tiers.length - 1];
@@ -193,7 +194,7 @@ export interface HolidayPayResult {
 }
 
 export function calcHolidayPay(hourlyWage: number, weeklyHours: number, year: string): HolidayPayResult {
-  const r = getRates(year);
+  const r = getPayrollRates(year);
   const h = r.holidayPay;
   const eligible = weeklyHours >= h.weeklyHoursMin;
 

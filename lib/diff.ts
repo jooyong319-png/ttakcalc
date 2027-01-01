@@ -1,17 +1,17 @@
 // 연도별 요율 데이터에서 "무엇이 어떻게 바뀌었는지"를 뽑아낸다.
 // 변경 이력을 따로 손으로 적지 않는 게 핵심 — rates.json 하나만 갱신하면 /changes가 따라온다.
 // 손으로 적으면 데이터와 설명이 반드시 어긋난다.
-import { getRates, availableYears, type YearRates } from './rates';
+import { getPayrollRates, payrollYears, type PayrollRates } from './rates';
 
 export interface RateField {
   key: string;
   label: string;
   /** 사람이 읽는 값 문자열 */
-  format: (r: YearRates) => string;
+  format: (r: PayrollRates) => string;
   /** 비교용 원시값. 이게 같으면 "변화 없음" */
-  raw: (r: YearRates) => number;
-  note: (r: YearRates) => string;
-  source: (r: YearRates) => string;
+  raw: (r: PayrollRates) => number;
+  note: (r: PayrollRates) => string;
+  source: (r: PayrollRates) => string;
 }
 
 // 소수점 뒤의 남는 0만 자른다 — /\.?0+$/ 로 자르면 "40"이 "4"가 된다(lib/format.ts 주석 참고)
@@ -70,6 +70,14 @@ export const FIELDS: RateField[] = [
     source: r => r.minimumWage.source,
   },
   {
+    key: 'unemploymentMin',
+    label: '실업급여 하한 (8시간)',
+    raw: r => Math.round(r.minimumWage.hourly * r.unemployment.lowerBoundRateOfMinimumWage * r.unemployment.dailyWorkHours),
+    format: r => '1일 ' + won(Math.round(r.minimumWage.hourly * r.unemployment.lowerBoundRateOfMinimumWage * r.unemployment.dailyWorkHours)),
+    note: r => r.unemployment.note,
+    source: r => r.unemployment.source,
+  },
+  {
     key: 'unemploymentMax',
     label: '실업급여 상한',
     format: r => `1일 ${won(r.unemployment.dailyMax)}`,
@@ -117,11 +125,11 @@ export interface YearDiff {
 
 /** 최신 연도부터 내림차순으로, 각 연도가 직전 연도 대비 무엇이 바뀌었는지. */
 export function yearDiffs(): YearDiff[] {
-  const years = availableYears();               // 내림차순
+  const years = payrollYears();               // 내림차순
   return years.map((y, i) => {
-    const cur = getRates(y);
+    const cur = getPayrollRates(y);
     const prevYear = years[i + 1] ?? null;      // 내림차순이므로 다음 원소가 과거
-    const prev = prevYear ? getRates(prevYear) : null;
+    const prev = prevYear ? getPayrollRates(prevYear) : null;
 
     const changes: FieldChange[] = [];
     const unchanged: { label: string; value: string }[] = [];

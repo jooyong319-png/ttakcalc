@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import type { MetadataRoute } from 'next';
-import { getRates, latestYear } from '@/lib/rates';
+import { getRates, latestYear, getPayrollRates, latestPayrollYear } from '@/lib/rates';
 import {
   SALARY, NET, LEAVE_YEARS, GIFT, DIVIDEND, INHERIT, salaryComparePairs, familyPairs,
   allSalaryValues,
@@ -61,6 +61,7 @@ function latestVerifiedAt(): string {
     }
   };
   walk(getRates(latestYear()));
+  walk(getPayrollRates(latestPayrollYear()));
   return seen.sort().pop() ?? new Date().toISOString().slice(0, 10);
 }
 

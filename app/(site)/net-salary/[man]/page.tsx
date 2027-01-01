@@ -5,10 +5,10 @@ import { Breakdown } from '@/components/Breakdown';
 import {
   AnswerPage, AnswerSection, AnswerNote, Assumptions, AnswerTable, AnswerNav,
 } from '@/components/AnswerPage';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { calcReverseSalary } from '@/lib/calc/compare';
 import { won, manLabel, manToWon } from '@/lib/format';
-import { NET, DEFAULT_YEAR } from '@/lib/salaryPages';
+import { NET, PAYROLL_YEAR } from '@/lib/salaryPages';
 import s from './netSalary.module.css';
 
 export function generateStaticParams() {
@@ -19,7 +19,7 @@ export const dynamicParams = false;
 /** 이 페이지들의 고정 가정 — 화면에 그대로 표시한다 */
 const ASSUMPTION = { dependents: 1, childrenUnder20: 0 } as const;
 
-const nonTaxableFor = (year: string) => getRates(year).nonTaxable.mealAllowanceMonthlyMax;
+const nonTaxableFor = (year: string) => getPayrollRates(year).nonTaxable.mealAllowanceMonthlyMax;
 
 const reverse = (man: number, year: string) =>
   calcReverseSalary({
@@ -32,12 +32,12 @@ const reverse = (man: number, year: string) =>
 export function generateMetadata({ params }: { params: { man: string } }): Metadata {
   const man = NET.parse(params.man);
   if (man === null) return {};
-  const r = reverse(man, DEFAULT_YEAR);
+  const r = reverse(man, PAYROLL_YEAR);
   const label = manLabel(man);
   return {
     title: `월 실수령액 ${label}이면 연봉 얼마 — ${won(r.annualSalary)}원`,
     description:
-      `${DEFAULT_YEAR}년 기준 매달 ${label}을 손에 쥐려면 세전 연봉이 ${won(r.annualSalary)}원 ` +
+      `${PAYROLL_YEAR}년 기준 매달 ${label}을 손에 쥐려면 세전 연봉이 ${won(r.annualSalary)}원 ` +
       `정도여야 합니다. 4대보험과 세금을 거꾸로 되짚은 근거까지 보여드립니다.`,
     alternates: { canonical: `https://ttakcalc.com/net-salary/${man}` },
   };
@@ -47,8 +47,8 @@ export default function NetSalaryPage({ params }: { params: { man: string } }) {
   const man = NET.parse(params.man);
   if (man === null) notFound();
 
-  const year = DEFAULT_YEAR;
-  const rates = getRates(year);
+  const year = PAYROLL_YEAR;
+  const rates = getPayrollRates(year);
   const r = reverse(man, year);
   const label = manLabel(man);
   const { prev, next } = NET.neighbors(man);

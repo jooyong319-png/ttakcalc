@@ -1,6 +1,6 @@
 import { CalcIcon } from '@/components/CalcIcon';
 import type { Metadata } from 'next';
-import { latestYear, getRates } from '@/lib/rates';
+import { latestPayrollYear, getPayrollRates } from '@/lib/rates';
 import { CATEGORIES, calcCount } from '@/lib/catalog';
 import { quickAnswers } from '@/lib/quickAnswers';
 import { CalcSearch } from '@/components/CalcSearch';
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
    (2) 카테고리로 나눠 각 카테고리의 대표 계산기만 보여준다.
    답은 전부 빌드 시각에 계산 함수로 구한다 — 손으로 적으면 요율이 바뀔 때 거짓말이 된다. */
 export default function HomePage() {
-  const rates = getRates(latestYear());
+  const rates = getPayrollRates(latestPayrollYear());
   const answers = quickAnswers();
 
   return (
     <div className="container">
       <section className={styles.hero}>
-        <p className={styles.lead}>{rates.label} 기준 · 계산기 {calcCount()}종</p>
+        <p className={styles.lead}>급여 {rates.label} 기준 · 계산기 {calcCount()}종</p>
         <h1 className={styles.title}>딱 필요한 <span className={styles.mark}>계산</span>을 찾아보세요</h1>
         <CalcSearch />
         <nav className={styles.shortcuts} aria-label="빠른 계산">
@@ -69,7 +69,7 @@ export default function HomePage() {
           </li>
         </ul>
         <p className={styles.qaFoot}>
-          {rates.label} 기준 · 부양가족 본인 1명 · 월 비과세액 {rates.nonTaxable.mealAllowanceMonthlyMax.toLocaleString('ko-KR')}원 기준.
+          급여 {rates.label} 기준 · 부양가족 본인 1명 · 월 비과세액 {rates.nonTaxable.mealAllowanceMonthlyMax.toLocaleString('ko-KR')}원 기준.
           조건을 바꾸려면 각 계산기에서 직접 넣으세요.
         </p>
       </section>
@@ -130,7 +130,7 @@ export default function HomePage() {
         <div className={styles.bandSide}>
           <a href="/changes" className={styles.bandLink}>제도 변화 보기 →</a>
           <p className={styles.bandMeta}>
-            {rates.label} 기준 · 최종 확인 {rates.verifiedAt}
+            급여 {rates.label} 기준 · 최종 확인 {rates.verifiedAt}
           </p>
         </div>
       </aside>

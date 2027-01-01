@@ -4,11 +4,11 @@ import { Breakdown } from '@/components/Breakdown';
 import {
   AnswerPage, AnswerSection, AnswerNote, Assumptions, AnswerTable,
 } from '@/components/AnswerPage';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { won, manLabel, manToWon } from '@/lib/format';
 import {
   SALARY, familyPairs, parseFamily, resultFor, resultForFamily,
-  nonTaxableFor, FAMILY_SIZES, DEFAULT_YEAR,
+  nonTaxableFor, FAMILY_SIZES, PAYROLL_YEAR,
 } from '@/lib/salaryPages';
 import { breadcrumbLd, ldJson } from '@/lib/jsonLd';
 import s from './family.module.css';
@@ -35,7 +35,7 @@ function view(manParam: string, familyParam: string) {
   const man = SALARY.parse(manParam);
   const family = parseFamily(familyParam);
   if (man === null || family === null) return null;
-  const year = DEFAULT_YEAR;
+  const year = PAYROLL_YEAR;
   return {
     man, family, year,
     base: resultFor(man, year),            // 본인 1인 — 기본 페이지와 같은 조건
@@ -68,7 +68,7 @@ export default function SalaryFamilyPage(
   if (!v) notFound();
 
   const { man, family, year, base, r } = v;
-  const rates = getRates(year);
+  const rates = getPayrollRates(year);
   const nonTaxable = nonTaxableFor(year);
   const label = manLabel(man);
   const monthlyGap = r.monthlyNet - base.monthlyNet;

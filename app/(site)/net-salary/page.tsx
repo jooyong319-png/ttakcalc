@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { RouteIndex } from '@/components/RouteIndex';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { manLabel, manToWon, won } from '@/lib/format';
-import { NET, ASSUMPTION, DEFAULT_YEAR } from '@/lib/salaryPages';
+import { NET, ASSUMPTION, PAYROLL_YEAR } from '@/lib/salaryPages';
 import { calcReverseSalary } from '@/lib/calc/compare';
 
 /** 페이지 설명. 검색 결과 스니펫과 구조화 데이터가 같은 문장을 쓰도록 한곳에 둔다. */
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 // 상세 페이지로 가는 크롤링 경로이자, 그 자체로 "월 실수령액별 표" 검색을 받는 페이지.
 // 이게 없으면 상세 페이지들이 사이트맵과 앞뒤 링크로만 닿아 크롤 순위가 밀린다.
 export default function Page() {
-  const year = DEFAULT_YEAR;
-  const rates = getRates(year);
+  const year = PAYROLL_YEAR;
+  const rates = getPayrollRates(year);
   const rows = NET.all().map(m => {
     const r = calcReverseSalary({
       year, targetNet: manToWon(m),

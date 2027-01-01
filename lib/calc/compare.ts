@@ -2,7 +2,7 @@
 //
 // 기존 계산 함수를 새로 만들지 않고 "뒤집거나 나란히 놓는" 것만으로 다른 질문에 답한다.
 // 사람들은 "연봉 5천만원 실수령액"만큼이나 "월 300 받으려면 연봉 얼마"를 궁금해한다.
-import { getRates } from '../rates';
+import { getPayrollRates } from '../rates';
 import { calcSalary, type SalaryResult } from './salary';
 import { calcFreelancer } from './labor';
 import type { Step } from './labor';
@@ -38,7 +38,7 @@ export interface ReverseSalaryResult {
  * 연봉은 만원 단위로 맞춘다 — 실제 연봉 협상 단위가 그렇고, 원 단위로 주면 정밀해 보이지만 무의미하다.
  */
 export function calcReverseSalary(i: ReverseSalaryInput): ReverseSalaryResult {
-  const rates = getRates(i.year);
+  const rates = getPayrollRates(i.year);
   const target = Math.max(0, i.targetNet);
   const at = (annual: number) =>
     calcSalary({
@@ -50,15 +50,15 @@ export function calcReverseSalary(i: ReverseSalaryInput): ReverseSalaryResult {
     });
 
   const STEP = 10_000;                 // 만원 단위
+  // 원 단위로 탐색한 뒤 올리면 이미 목표를 충족하는 만원 구간을 건너뛸 수 있다.
   let lo = 0;
-  let hi = 1_000_000_000;              // 연봉 10억 — 실수령 상한을 넉넉히 덮는다
-  // 40회면 10억 범위가 1원 미만으로 좁혀진다(2^40 ≫ 1e9)
-  for (let n = 0; n < 40 && hi - lo > STEP; n++) {
+  let hi = 1_000_000_000 / STEP;
+  while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2);
-    if (at(mid).monthlyNet < target) lo = mid; else hi = mid;
+    if (at(mid * STEP).monthlyNet < target) lo = mid + 1;
+    else hi = mid;
   }
-  // 만원 단위로 올림 — 목표에 "모자라지 않는" 쪽을 고른다
-  const annualSalary = Math.ceil(hi / STEP) * STEP;
+  const annualSalary = hi * STEP;
   const actual = at(annualSalary);
   const gap = actual.monthlyNet - target;
 
@@ -71,7 +71,7 @@ export function calcReverseSalary(i: ReverseSalaryInput): ReverseSalaryResult {
       { label: '월 급여 (세전)', value: actual.monthlyGross, basis: `연봉 ${fmt(annualSalary)}원 ÷ 12` },
       { label: '공제 합계', value: actual.totalDeduction, basis: `공제율 ${(actual.deductionRate * 100).toFixed(1)}%`, tone: 'minus' },
       { label: '실제 월 실수령액', value: actual.monthlyNet,
-        basis: gap === 0 ? '목표와 일치' : `목표보다 ${fmt(Math.abs(gap))}원 ${gap > 0 ? '많음' : '적음'}(만원 단위 반올림)` },
+        basis: gap === 0 ? '목표와 일치' : `목표보다 ${fmt(Math.abs(gap))}원 ${gap > 0 ? '많음' : '적음'}(만원 단위)` },
     ],
   };
 }
@@ -106,7 +106,7 @@ export interface EmployerCostResult {
 }
 
 export function calcEmployerCost(i: EmployerCostInput): EmployerCostResult {
-  const r = getRates(i.year);
+  const r = getPayrollRates(i.year);
   const ins = r.insurance;
   const emp = r.employer;
 
@@ -193,7 +193,7 @@ export interface EmploymentCompareResult {
 export function calcEmploymentCompare(
   monthlyAmount: number, year: string, monthlyNonTaxable: number,
 ): EmploymentCompareResult {
-  const rates = getRates(year);
+  const rates = getPayrollRates(year);
   const amount = Math.max(0, monthlyAmount);
 
   const salary = calcSalary({

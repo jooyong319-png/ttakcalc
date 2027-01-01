@@ -3,10 +3,10 @@ import { notFound } from 'next/navigation';
 import {
   AnswerPage, AnswerSection, AnswerNote, Assumptions, AnswerTable,
 } from '@/components/AnswerPage';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { won, manLabel, manToWon } from '@/lib/format';
 import {
-  salaryComparePairs, parseComparePair, resultFor, nonTaxableFor, ASSUMPTION, DEFAULT_YEAR,
+  salaryComparePairs, parseComparePair, resultFor, nonTaxableFor, ASSUMPTION, PAYROLL_YEAR,
 } from '@/lib/salaryPages';
 import { breadcrumbLd, ldJson } from '@/lib/jsonLd';
 import s from './compare.module.css';
@@ -29,7 +29,7 @@ export const dynamicParams = false;
 function view(param: string) {
   const pair = parseComparePair(param);
   if (!pair) return null;
-  const year = DEFAULT_YEAR;
+  const year = PAYROLL_YEAR;
   const lo = resultFor(pair.from, year);
   const hi = resultFor(pair.to, year);
   return {
@@ -58,7 +58,7 @@ export default function SalaryComparePage({ params }: { params: { pair: string }
   if (!v) notFound();
 
   const { from, to, year, lo, hi } = v;
-  const rates = getRates(year);
+  const rates = getPayrollRates(year);
   const nonTaxable = nonTaxableFor(year);
   const keepRate = v.grossGap > 0 ? v.netGapAnnual / v.grossGap : 0;
   const keepPct = (keepRate * 100).toFixed(1);

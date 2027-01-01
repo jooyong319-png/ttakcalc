@@ -9,7 +9,7 @@
 // 세금을 더 떼고 있었는데, 원인은 표준세액공제 13만원 누락이었다(아래 STANDARD_TAX_CREDIT).
 // 다만 개인별 특별공제(의료비·교육비·기부금 등)를 신청하면 실제 연말정산 결과는 달라진다 —
 // 이 사실은 화면 FAQ에 명시한다.
-import { getRates, type YearRates } from '../rates';
+import { getPayrollRates, type PayrollRates } from '../rates';
 
 export interface SalaryInput {
   /** 연봉(원). 세전, 비과세 포함 금액. */
@@ -64,7 +64,7 @@ function earnedIncomeDeduction(grossAnnual: number): number {
 }
 
 /** 과세표준에 세율 적용 — 누진공제 방식. */
-function progressiveTax(taxBase: number, rates: YearRates): number {
+function progressiveTax(taxBase: number, rates: PayrollRates): number {
   if (taxBase <= 0) return 0;
   for (const b of rates.incomeTax.brackets) {
     if (b.upTo === null || taxBase <= b.upTo) return taxBase * b.rate - b.deduction;
@@ -101,7 +101,7 @@ function childTaxCredit(children: number): number {
 const STANDARD_TAX_CREDIT = 130_000;
 
 export function calcSalary(input: SalaryInput): SalaryResult {
-  const rates = getRates(input.year);
+  const rates = getPayrollRates(input.year);
   const ins = rates.insurance;
 
   const monthlyGross = Math.max(0, Math.round(input.annualSalary / 12));

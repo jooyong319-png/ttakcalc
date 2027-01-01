@@ -1,5 +1,5 @@
 // 연도별 제도 데이터 로더 — 계산 로직은 반드시 이걸 통해 요율을 얻는다(코드에 숫자 하드코딩 금지).
-// 제도가 바뀌면 data/rates.json에 새 연도를 추가하는 것만으로 계산기 전체가 갱신된다.
+// scope가 payroll인 해는 보험·임금·구직급여에만 적용한다.
 import ratesJson from '../data/rates.json';  // 상대경로 — 번들러 없이 tsc로 컴파일해 테스트할 수 있게
 
 export interface InsuranceRates {
@@ -273,21 +273,28 @@ export interface YearRates {
   };
 }
 
-const YEARS = (ratesJson as unknown as { years: Record<string, YearRates> }).years;
+// 급여만 검증한 해에 미확인된 연금 수령액·세금까지 새 연도로 표시하지 않는다.
+export type PayrollRates = Pick<YearRates,
+  'label' | 'verifiedAt' | 'insurance' | 'incomeTax' | 'nonTaxable' |
+  'minimumWage' | 'freelancer' | 'unemployment' | 'holidayPay' | 'employer'>;
+const YEARS = ratesJson.years as unknown as Record<string, (YearRates & {scope?: never}) | (PayrollRates & {scope: 'payroll'})>;
 
-/** 데이터가 있는 연도 목록(내림차순). 계산기 UI의 연도 선택에 쓴다. */
+export function payrollYears(): string[] {
+  return Object.keys(YEARS).sort((a,b) => Number(b) - Number(a));
+}
+export function latestPayrollYear(): string { return payrollYears()[0]; }
 export function availableYears(): string[] {
-  return Object.keys(YEARS).sort((a, b) => Number(b) - Number(a));
+  return payrollYears().filter(y => !YEARS[y].scope);
 }
+export function latestYear(): string { return availableYears()[0]; }
 
-/** 가장 최신 연도 — 기본 선택값. */
-export function latestYear(): string {
-  return availableYears()[0];
+function ratesFor(year: string) {
+  if (!Object.hasOwn(YEARS,year)) throw new Error('요율 데이터가 없는 연도입니다: ' + year);
+  return YEARS[year];
 }
-
-/** 해당 연도 제도 데이터. 없는 연도를 요청하면 명시적으로 실패시킨다(조용히 틀린 계산 금지). */
+export function getPayrollRates(year: string): PayrollRates { return ratesFor(year); }
 export function getRates(year: string): YearRates {
-  const r = YEARS[year];
-  if (!r) throw new Error(`요율 데이터가 없는 연도입니다: ${year}`);
+  const r = ratesFor(year);
+  if (r.scope) throw new Error('급여 요율만 확인된 연도입니다: ' + year);
   return r;
 }

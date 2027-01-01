@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { manLabel, won } from '@/lib/format';
 import {
-  SALARY, resultFor, DEFAULT_YEAR, salaryComparePairs, allSalaryValues,
+  SALARY, resultFor, PAYROLL_YEAR, salaryComparePairs, allSalaryValues,
 } from '@/lib/salaryPages';
 import { breadcrumbLd, datasetLd, latestVerifiedAt, ldJson } from '@/lib/jsonLd';
 import s from './salaryIndex.module.css';
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 // 81개 상세 페이지로 가는 크롤링 경로이자, 그 자체로 "연봉 실수령액 표" 검색을 받는 페이지.
 export default function SalaryIndexPage() {
-  const year = DEFAULT_YEAR;
-  const rates = getRates(year);
+  const year = PAYROLL_YEAR;
+  const rates = getPayrollRates(year);
   const rows = allSalaryValues().map(m => ({ man: m, r: resultFor(m, year) }));
 
   // 이 페이지는 RouteIndex보다 먼저 만든 자체 구현이라 구조화 데이터를 직접 붙인다.

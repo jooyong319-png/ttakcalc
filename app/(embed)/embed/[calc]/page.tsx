@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { availableYears, latestYear, getRates } from '@/lib/rates';
+import { latestYear, payrollYears, latestPayrollYear, getPayrollRates } from '@/lib/rates';
 import { EMBEDS, findEmbed } from '@/lib/embeds';
 import { SITE } from '@/lib/site';
 import { SalaryCalculator } from '@/components/SalaryCalculator';
@@ -23,9 +23,9 @@ export default function EmbedPage({ params }: { params: { calc: string } }) {
   const spec = findEmbed(params.calc);
   if (!spec) notFound();
 
-  const year = latestYear();
-  const years = availableYears();
-  const rates = getRates(year);
+  const year = ['salary', 'holiday-pay'].includes(spec.slug) ? latestPayrollYear() : latestYear();
+  const years = payrollYears();
+  const rates = getPayrollRates(year);
 
   // 계산기는 전부 { year }만 받는다. 연봉만 연도 선택이 있어 예외.
   const body = {

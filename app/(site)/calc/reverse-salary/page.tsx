@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import { CalcPage } from '@/components/CalcPage';
 import { ReverseSalaryCalc } from '@/components/CompareCalculators';
-import { latestYear, getRates } from '@/lib/rates';
+import { latestPayrollYear, getPayrollRates } from '@/lib/rates';
 
 export const metadata: Metadata = {
-  title: `${latestYear()}년 실수령액으로 연봉 역산하기`,
+  title: `${latestPayrollYear()}년 실수령액으로 연봉 역산하기`,
   description:
     '월 실수령액 300만원을 받으려면 연봉이 얼마여야 하는지 역산합니다. 4대보험·세금을 거꾸로 되짚어 필요한 세전 연봉을 알려드립니다.',
   alternates: { canonical: 'https://ttakcalc.com/calc/reverse-salary' },
 };
 
 export default function Page() {
-  const year = latestYear();
-  const r = getRates(year);
+  const year = latestPayrollYear();
+  const r = getPayrollRates(year);
   return (
     <CalcPage
       category="급여·세금"

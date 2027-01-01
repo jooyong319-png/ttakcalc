@@ -4,10 +4,10 @@ import { Breakdown } from '@/components/Breakdown';
 import {
   AnswerPage, AnswerSection, AnswerNote, Assumptions, AnswerTable, AnswerNav,
 } from '@/components/AnswerPage';
-import { getRates } from '@/lib/rates';
+import { getPayrollRates } from '@/lib/rates';
 import { won, manLabel, manToWon } from '@/lib/format';
 import {
-  popularMan, resultFor, byYear, ASSUMPTION, nonTaxableFor, DEFAULT_YEAR,
+  popularMan, resultFor, byYear, ASSUMPTION, nonTaxableFor, PAYROLL_YEAR,
   FAMILY_SIZES, hasFamilyPage, allSalaryValues, parseSalaryMan, salaryNeighbors,
 } from '@/lib/salaryPages';
 import { salaryInsights } from '@/lib/insights';
@@ -22,12 +22,12 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { man: string } }): Metadata {
   const man = parseSalaryMan(params.man);
   if (man === null) return {};
-  const r = resultFor(man, DEFAULT_YEAR);
+  const r = resultFor(man, PAYROLL_YEAR);
   const label = manLabel(man);
   return {
     title: `연봉 ${label} 예상 실수령액 — 월 약 ${won(r.monthlyNet)}원`,
     description:
-      `${DEFAULT_YEAR}년 기준 연봉 ${label}의 예상 월 실수령액은 약 ${won(r.monthlyNet)}원입니다. ` +
+      `${PAYROLL_YEAR}년 기준 연봉 ${label}의 예상 월 실수령액은 약 ${won(r.monthlyNet)}원입니다. ` +
       `4대보험과 세금으로 매달 ${won(r.totalDeduction)}원이 빠지며, 항목별 공제 내역을 근거와 함께 보여드립니다.`,
     alternates: { canonical: `https://ttakcalc.com/salary/${man}` },
   };
@@ -37,8 +37,8 @@ export default function SalaryAmountPage({ params }: { params: { man: string } }
   const man = parseSalaryMan(params.man);
   if (man === null) notFound();
 
-  const year = DEFAULT_YEAR;
-  const rates = getRates(year);
+  const year = PAYROLL_YEAR;
+  const rates = getPayrollRates(year);
   const r = resultFor(man, year);
   const label = manLabel(man);
   const years = byYear(man);

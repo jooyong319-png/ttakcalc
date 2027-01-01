@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { yearDiffs } from '@/lib/diff';
-import { getRates, latestYear } from '@/lib/rates';
+import { getPayrollRates, latestPayrollYear } from '@/lib/rates';
 import s from './changes.module.css';
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function ChangesPage() {
   const diffs = yearDiffs();
   const changed = diffs.filter(d => d.changes.length > 0);
   // 다음 해 최저임금이 먼저 고시된 경우 — 연도 블록은 아직 없지만 사용자에겐 알려야 한다
-  const next = getRates(latestYear()).minimumWage.next;
+  const next = getPayrollRates(latestPayrollYear()).minimumWage.next;
 
   return (
     <div className="container">
@@ -41,7 +41,7 @@ export default function ChangesPage() {
               <div className={s.itemHead}>
                 <strong className={s.name}>최저임금</strong>
                 <span className={s.change}>
-                  <span className={`${s.from} num`}>{getRates(latestYear()).minimumWage.hourly.toLocaleString('ko-KR')}원</span>
+                  <span className={`${s.from} num`}>{getPayrollRates(latestPayrollYear()).minimumWage.hourly.toLocaleString('ko-KR')}원</span>
                   <span className={s.arrowUp} aria-hidden="true">→</span>
                   <span className={`${s.to} num`}>{next.hourly.toLocaleString('ko-KR')}원</span>
                 </span>

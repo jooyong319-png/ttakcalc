@@ -1,4 +1,4 @@
-import { getRates } from './rates';
+import { getPayrollRates } from './rates';
 import { manToWon } from './format';
 import { salaryNeighbors, resultFor } from './salaryPages';
 
@@ -32,7 +32,7 @@ const eok = (n: number) => (n >= 100_000_000 ? `${n / 100_000_000}억` : `${won(
 
 /** 과세표준이 속한 구간과, 그 구간의 경계까지 남은 거리 */
 function bracketOf(year: string, taxBase: number) {
-  const brackets = getRates(year).incomeTax.brackets;
+  const brackets = getPayrollRates(year).incomeTax.brackets;
   for (let i = 0; i < brackets.length; i++) {
     const b = brackets[i];
     if (b.upTo === null || taxBase <= b.upTo) {
@@ -50,7 +50,7 @@ function bracketOf(year: string, taxBase: number) {
 export function salaryInsights(man: number, year: string): Insight[] {
   const out: Insight[] = [];
   const r = resultFor(man, year);
-  const rates = getRates(year);
+  const rates = getPayrollRates(year);
 
   // 이웃은 **실제로 페이지가 있는 값**이어야 한다. 범위 최소값(2,000만원)에서 기계적으로
   // 한 단계 빼면 "연봉 1,900만원에서 2,000만원으로 올랐을 때"라고 말하게 되는데,

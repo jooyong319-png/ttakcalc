@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { CATEGORIES, calcCount } from '@/lib/catalog';
-import { availableYears } from '@/lib/rates';
+import { payrollYears } from '@/lib/rates';
 import { valueCorrectionCount } from '@/lib/corrections';
 import { latestVerifiedAt } from '@/lib/jsonLd';
 import s from '../legal.module.css';
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 // 숫자를 손으로 적지 않는다 — 계산기를 추가했는데 소개 페이지만 옛날 숫자로 남는 일을 막는다.
 export default function AboutPage() {
-  const years = availableYears();
+  const years = payrollYears();
   // 연도 블록의 verifiedAt만 읽으면 그 뒤에 개별 항목을 확인한 날이 반영되지 않는다.
   // 실제보다 오래 방치된 것처럼 보이게 되는데, 하필 신뢰를 이야기하는 페이지에서 그러면 안 된다.
   const verifiedAt = latestVerifiedAt();
@@ -98,7 +98,7 @@ export default function AboutPage() {
               만들어집니다. 데이터와 설명이 어긋날 수 없는 구조입니다.
             </li>
             <li>
-              현재 {years.length}개 연도({years[years.length - 1]}~{years[0]})의 제도를 보유하고
+              현재 {years.length}개 연도({years[years.length - 1]}~{years[0]})의 급여 요율를 보유하고
               있으며, 최신 데이터의 최종 확인일은 {verifiedAt}입니다.
             </li>
           </ul>

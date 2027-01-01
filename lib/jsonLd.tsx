@@ -1,5 +1,5 @@
 import { CATEGORIES } from './catalog';
-import { getRates, latestYear } from './rates';
+import { getRates, latestYear, getPayrollRates, latestPayrollYear } from './rates';
 import { SITE } from './site';
 
 /**
@@ -38,6 +38,7 @@ export function latestVerifiedAt(): string {
     }
   };
   walk(getRates(latestYear()));
+  walk(getPayrollRates(latestPayrollYear()));
   return seen.sort().pop() ?? SITE.effectiveDate;
 }
 

@@ -4,7 +4,7 @@
 // 이게 성립하는 이유는 각 페이지가 실제로 서로 다른 계산 결과(공제 8줄 + 연도별 비교)를 담기 때문이다.
 // 숫자만 바뀌는 껍데기를 수천 개 찍어내면 그건 그냥 스팸이라, 범위는 실제로 검색되는 구간으로 끊는다.
 import { makeRange, manToWon } from './format';
-import { getRates, availableYears, latestYear } from './rates';
+import { latestYear, getPayrollRates, payrollYears, latestPayrollYear } from './rates';
 import { calcSalary, type SalaryResult } from './calc/salary';
 
 /** 만원 단위. 연봉 2,000만 ~ 1억, 100만원 간격 = 81개. */
@@ -150,7 +150,7 @@ export const ASSUMPTION = {
 
 /** 비과세액은 연도별 식대 한도를 그대로 쓴다(가장 흔한 경우). */
 export function nonTaxableFor(year: string): number {
-  return getRates(year).nonTaxable.mealAllowanceMonthlyMax;
+  return getPayrollRates(year).nonTaxable.mealAllowanceMonthlyMax;
 }
 
 export function resultFor(man: number, year: string): SalaryResult {
@@ -173,14 +173,14 @@ export interface YearRow {
 
 /** 이 사이트만 줄 수 있는 표 — 같은 연봉의 실수령액이 해마다 어떻게 달라졌는지. */
 export function byYear(man: number): YearRow[] {
-  const years = availableYears().slice().reverse(); // 시간순
+  const years = payrollYears().slice().reverse(); // 시간순
   return years
     .map((y, i) => {
       const net = resultFor(man, y).monthlyNet;
       const prev = i > 0 ? resultFor(man, years[i - 1]).monthlyNet : null;
       return {
         year: y,
-        label: getRates(y).label,
+        label: getPayrollRates(y).label,
         monthlyNet: net,
         delta: prev === null ? null : net - prev,
       };
@@ -189,3 +189,4 @@ export function byYear(man: number): YearRow[] {
 }
 
 export const DEFAULT_YEAR = latestYear();
+export const PAYROLL_YEAR = latestPayrollYear();
